@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uso del suelo en Medellín · Mónaco</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Revisa si en un local de Medellín se puede tener un lavadero de motos, antes de firmar el arriendo.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ============================================================================
+   MÓNACO CLARO · design system único
+   Fondo blanco · Helvetica · azul Apple · títulos bold con tracking negativo.
+   Reemplaza la paleta negro + dorado en documentos, dashboards y herramientas.
+
+   Contrastes verificados sobre blanco (WCAG 2.1, AA = 4.5:1 texto / 3:1 gráficos):
+     tinta   #1D1D1F 16.83:1 · tinta-2 #494950 8.93:1 · tinta-3 #6E6E73 5.07:1
+     azul    #007AFF  4.02:1 (solo gráficos/UI) · azul-texto #0066D6 5.42:1
+     bien    #137A33  5.44:1 · alerta #9A6700 4.87:1 · grave #B4501E 5.11:1
+     crítico #C4271F  5.74:1 · sello  #0066D6 5.42:1
+   El dorado #C0A44D (2.43:1) salió del sistema por completo: ni el sello lo usa.
+
+   Uso: <link rel="stylesheet" href="../assets/monaco-claro.css">
+   Para PDF o archivos que viajan solos, pegar este bloque inline en el <style>.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* — Superficies — */
+  --fondo:      #FFFFFF;   /* página */
+  --fondo-2:    #F5F5F7;   /* bandas y zonas de descanso */
+  --sup:        #FFFFFF;   /* tarjetas */
+  --sup-2:      #FAFAFA;   /* encabezado de tabla, filas alternas, inputs */
+
+  /* — Tinta — */
+  --tinta:      #1D1D1F;   /* títulos y cuerpo */
+  --tinta-2:    #494950;   /* secundario, descripciones */
+  --tinta-3:    #6E6E73;   /* etiquetas, ejes, pies */
+  --tinta-4:    #86868B;   /* solo ≥18px o decorativo — no cumple AA en texto chico */
+
+  /* — Líneas — */
+  --linea:      #E5E5EA;   /* divisores internos */
+  --borde:      #D2D2D7;   /* bordes de tarjeta e input */
+
+  /* — Azul: el único acento funcional — */
+  --azul:       #007AFF;   /* barras, iconos, bordes, focus, fondos */
+  --azul-texto: #0066D6;   /* texto y enlaces azules (el #007AFF no alcanza en 16px) */
+  --azul-fondo: #EAF2FE;   /* realce suave */
+  --azul-linea: #C2DBF8;
+
+  /* — Estados: siempre acompañados de texto o icono, nunca color solo — */
+  --bien:         #137A33;  --bien-fondo:    #E9F6EC;
+  --alerta:       #9A6700;  --alerta-fondo:  #FFF6E5;
+  --grave:        #B4501E;  --grave-fondo:   #FDEFE8;
+  --critico:      #C4271F;  --critico-fondo: #FDECEA;
+
+  /* — Sello de marca — */
+  --sello:      #0066D6;
+
+  /* — Tipografía — */
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-num: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* — Espaciado (escala de 4) — */
+  --e1: 4px;  --e2: 8px;  --e3: 12px; --e4: 16px;
+  --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px;
+
+  /* — Forma — */
+  --radio:      14px;   /* tarjetas */
+  --radio-sm:   10px;   /* inputs, code */
+  --radio-full: 999px;  /* pastillas */
+  --sombra:     0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  --sombra-alta:0 2px 4px rgba(0,0,0,.05), 0 16px 40px rgba(0,0,0,.07);
+
+  /* — Medidas — */
+  --ancho:      1120px;  /* contenedor */
+  --lectura:    70ch;    /* ancho máximo de texto corrido */
+}
+
+/* ============================================================================
+   BASE
+   ============================================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 768px) { body { font-size: 17px; } }
+
+/* ============================================================================
+   TIPOGRAFÍA
+   Títulos: Helvetica Bold con tracking negativo (−1px al tamaño base de cada
+   nivel). Va en em para que en celular no se apiñe y en pantalla grande no se
+   abra: −0.035em sobre 28px = −1px exacto.
+   ============================================================================ */
+h1, .h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: var(--tinta);
+}
+h2, .h2 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--tinta);
+}
+h3, .h3 {
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+}
+p { max-width: var(--lectura); }
+p + p { margin-top: var(--e3); }
+
+.lead {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--tinta-2);
+  max-width: var(--lectura);
+  letter-spacing: -.005em;
+}
+
+/* Etiqueta en mayúsculas: tracking POSITIVO — las mayúsculas necesitan aire */
+.etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--tinta-3);
+}
+
+/* Cifras: bold, tracking negativo y ancho tabular para que las columnas cuadren */
+.cifra {
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+a { color: var(--azul-texto); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+b, strong { font-weight: 600; color: var(--tinta); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88em;
+  background: var(--fondo-2);
+  padding: 2px 6px;
+  border-radius: var(--radio-sm);
+}
+
+/* ============================================================================
+   LAYOUT
+   ============================================================================ */
+.wrap {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (min-width: 768px) { .wrap { padding: 0 32px; } }
+
+section { margin-bottom: var(--e7); scroll-margin-top: 20px; }
+@media (min-width: 768px) { section { margin-bottom: 72px; } }
+
+/* ============================================================================
+   COMPONENTES
+   ============================================================================ */
+
+/* — Encabezado de página: blanco, con filete azul. Nunca banda negra — */
+.encabezado {
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  padding: var(--e6) 0 var(--e5);
+  margin-bottom: var(--e6);
+}
+.encabezado .sello {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--sello);
+  margin-bottom: var(--e3);
+  display: block;
+}
+
+/* — Tarjeta — */
+.tarjeta {
+  background: var(--sup);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--e5);
+  box-shadow: var(--sombra);
+}
+
+/* — Dato destacado (KPI) — */
+.dato {
+  background: var(--sup);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--e4) var(--e5);
+  box-shadow: var(--sombra);
+}
+.dato .et  { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); }
+.dato .val { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: var(--e2) 0 var(--e1); line-height: 1.05; }
+.dato .nota{ font-size: 14px; color: var(--tinta-2); }
+.dato.acento { border-top: 3px solid var(--azul); }
+
+/* — Rejilla que respira en celular y en PC — */
+.rejilla { display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rejilla-2 { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+/* — Tabla: siempre dentro de un contenedor que scrollea solo — */
+.tabla-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--sup);
+  box-shadow: var(--sombra);
+}
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 640px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th {
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--tinta-3); background: var(--sup-2); white-space: nowrap;
+  position: sticky; top: 0; z-index: 1;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--sup-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tfoot td { font-weight: 700; background: var(--sup-2); border-top: 2px solid var(--azul); }
+
+/* — Pastillas de navegación — */
+.pastillas { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e6); }
+.pastillas a {
+  font-size: 14px; padding: 8px 15px; border-radius: var(--radio-full);
+  color: var(--tinta-2); background: var(--sup); border: 1px solid var(--borde);
+  text-decoration: none; transition: border-color .2s, color .2s;
+}
+.pastillas a:hover { color: var(--azul-texto); border-color: var(--azul); text-decoration: none; }
+
+/* — Nota / callout. El color va SIEMPRE con etiqueta de texto — */
+.nota {
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul);
+  background: var(--sup);
+  border-radius: var(--radio-sm);
+  padding: var(--e4) var(--e5);
+  margin: var(--e5) 0;
+  font-size: 15px;
+}
+.nota > b:first-child { display: block; margin-bottom: var(--e2); font-size: 16px; }
+.nota.bien    { border-left-color: var(--bien);    background: var(--bien-fondo); }
+.nota.alerta  { border-left-color: var(--alerta);  background: var(--alerta-fondo); }
+.nota.grave   { border-left-color: var(--grave);   background: var(--grave-fondo); }
+.nota.critico { border-left-color: var(--critico); background: var(--critico-fondo); }
+
+/* — Estado: color + palabra, nunca color solo (daltonismo e impresión b/n) — */
+.estado { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.estado.bien    { color: var(--bien); }
+.estado.alerta  { color: var(--alerta); }
+.estado.grave   { color: var(--grave); }
+.estado.critico { color: var(--critico); }
+
+/* — Formularios — */
+label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3); margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; font-size: 16px; /* 16px evita el zoom de iOS */
+  font-family: inherit; color: var(--tinta);
+  border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+
+button { font-family: inherit; cursor: pointer; }
+.boton {
+  background: var(--azul); color: #fff; border: none;
+  padding: 12px 22px; border-radius: var(--radio-full);
+  font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+}
+.boton:hover { background: var(--azul-texto); }
+.boton-linea { background: transparent; color: var(--azul-texto); border: 1px solid var(--borde); }
+.boton-linea:hover { border-color: var(--azul); }
+
+/* — Pie — */
+footer {
+  border-top: 1px solid var(--linea);
+  padding-top: var(--e5);
+  margin-top: var(--e7);
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+/* ============================================================================
+   IMPRESIÓN / PDF
+   ============================================================================ */
+@media print {
+  .pastillas, .no-imprimir { display: none; }
+  body { background: #fff; font-size: 11pt; }
+  .tarjeta, .nota, .tabla-scroll { box-shadow: none; break-inside: avoid; }
+  section { break-inside: auto; margin-bottom: 24pt; }
+  h1, h2, h3 { break-after: avoid; }
+  a { color: var(--tinta); }
+}
+
+/* ============================================================================
+   ACCESIBILIDAD
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
+
+
+/* ============================================================================
+   PÁGINA · uso del suelo en Medellín (móvil primero, una pantalla por sección)
+   ============================================================================ */
+html, body { overflow-x: hidden; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+.wrap { max-width: 760px; }
+
+.cabeza { padding: var(--e4) 0 var(--e3); }
+.cabeza .sello { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--sello); display: block; margin-bottom: var(--e2); }
+.cabeza .sello a { color: inherit; }
+.cabeza h1 { font-size: clamp(26px, 5vw, 38px); }
+.cabeza .sub { font-size: 15px; color: var(--tinta-2); margin-top: var(--e1); }
+
+/* — Pestañas: pegadas arriba, 48 px de alto — */
+.pestanas {
+  position: sticky; top: 0; z-index: 1100;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  margin: 0 -20px; padding: 0 8px;
+}
+@media (min-width: 768px) { .pestanas { margin: 0 -32px; padding: 0 24px; } }
+.pestanas button {
+  min-height: 48px; background: none; border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--tinta-3);
+  padding: 0 2px;
+}
+@media (min-width: 420px) { .pestanas button { font-size: 15px; } }
+.pestanas button[aria-selected="true"] { color: var(--azul-texto); border-bottom-color: var(--azul); }
+.pestanas button:hover { color: var(--tinta); }
+
+.panel { padding: var(--e5) 0 var(--e6); }
+.panel[hidden] { display: none; }
+.panel h2 { font-size: clamp(22px, 4vw, 28px); margin-bottom: var(--e2); }
+.panel h3 { margin: var(--e5) 0 var(--e2); }
+.panel .intro { color: var(--tinta-2); font-size: 15px; margin-bottom: var(--e4); }
+.subt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); margin: var(--e5) 0 var(--e2); }
+
+/* — Veredicto / caja principal — */
+.caja { border: 1px solid var(--borde); border-left: 4px solid var(--azul); background: var(--azul-fondo); border-radius: var(--radio-sm); padding: var(--e4); }
+.caja .estado { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.caja p { font-size: 17px; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; margin-top: var(--e1); }
+.caja p.chico { font-size: 15px; font-weight: 400; letter-spacing: .005em; line-height: 1.5; }
+.caja.bien { border-left-color: var(--bien); background: var(--bien-fondo); }
+.caja.alerta { border-left-color: var(--alerta); background: var(--alerta-fondo); }
+.caja.critico { border-left-color: var(--critico); background: var(--critico-fondo); }
+.caja.neutro { border-left-color: var(--borde); background: var(--sup-2); }
+
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e2); margin: var(--e4) 0; }
+.datos > div { border: 1px solid var(--borde); border-radius: var(--radio-sm); padding: var(--e3) 10px; min-width: 0; }
+.datos .et { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); }
+.datos .val { font-size: 18px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 2px; }
+.datos .nt { font-size: 12px; color: var(--tinta-2); line-height: 1.35; margin-top: 2px; }
+
+/* — Lista numerada de requisitos — */
+.cinco { list-style: none; counter-reset: m; margin: var(--e3) 0 var(--e4); }
+.cinco li { counter-increment: m; position: relative; padding: var(--e2) 0 var(--e2) 38px; border-bottom: 1px solid var(--linea); font-size: 15px; line-height: 1.45; }
+.cinco li:last-child { border-bottom: none; }
+.cinco li::before { content: counter(m); position: absolute; left: 0; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--azul-fondo); color: var(--azul-texto); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.cinco li small { display: block; color: var(--tinta-3); font-size: 13px; margin-top: 2px; }
+
+.acciones { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); }
+.acciones .boton, .acciones a.boton, .acciones .boton-linea { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 160px; text-decoration: none; text-align: center; line-height: 1.2; }
+a.boton { color: #fff; }
+.boton { background: var(--azul-texto); } /* blanco sobre #0066D6 = 5,42:1 (sobre #007AFF solo 4,02:1) */
+.boton:hover { background: #0058B8; }
+a.boton:hover { text-decoration: none; }
+.boton-linea { background: transparent; color: var(--azul-texto); border: 1px solid var(--borde); padding: 12px 22px; border-radius: var(--radio-full); font-size: 15px; font-weight: 600; }
+
+/* — Paso a paso con casillas — */
+.campo { margin: var(--e3) 0; }
+.fila { display: flex; gap: var(--e2); }
+.fila input { flex: 1; min-width: 0; }
+.fila button { flex: none; min-height: 44px; }
+.pasos { list-style: none; counter-reset: p; }
+.pasos li { border-bottom: 1px solid var(--linea); }
+.pasos li:last-child { border-bottom: none; }
+.pasos label {
+  display: flex; gap: var(--e3); align-items: flex-start; min-height: 48px; padding: 10px 0; cursor: pointer;
+  font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: .005em; color: var(--tinta); line-height: 1.45; margin: 0;
+}
+.pasos input[type=checkbox] { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--azul); padding: 0; }
+.pasos input:checked + span { color: var(--tinta-3); }
+.pasos input:checked + span b { color: var(--tinta-3); }
+.pasos .q { display: inline-block; background: var(--fondo-2); border: 1px solid var(--linea); border-radius: 6px; padding: 0 6px; font-weight: 600; color: var(--tinta); }
+.progreso { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); margin: var(--e3) 0; font-size: 14px; color: var(--tinta-2); }
+.barra { height: 6px; background: var(--linea); border-radius: 3px; overflow: hidden; flex: 1; }
+.barra i { display: block; height: 100%; width: 0; background: var(--azul); transition: width .2s; }
+.reiniciar { background: none; border: none; color: var(--azul-texto); font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 4px; }
+.aviso-copia { font-size: 14px; color: var(--bien); font-weight: 600; min-height: 22px; margin-top: var(--e1); }
+
+/* — Plegables — */
+details.pleg { border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup); margin-top: var(--e2); }
+details.pleg summary { list-style: none; cursor: pointer; min-height: 52px; padding: 12px 40px 12px 14px; position: relative; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; display: flex; align-items: center; }
+details.pleg summary::-webkit-details-marker { display: none; }
+details.pleg summary::after { content: ""; position: absolute; right: 16px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+details.pleg[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details.pleg .det { padding: 0 14px 14px; font-size: 15px; line-height: 1.55; }
+details.pleg .det p + p, details.pleg .det ul { margin-top: var(--e2); }
+details.pleg .det ul { padding-left: 20px; }
+details.pleg .det li { margin: 4px 0; }
+
+.video { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: var(--radio-sm); overflow: hidden; background: var(--fondo-2); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* — Lector de resultado — */
+.preg { border: 1px solid var(--borde); border-radius: var(--radio-sm); padding: var(--e4); margin-top: var(--e3); }
+.preg > .t { font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; }
+.preg > .a { font-size: 14px; color: var(--tinta-2); margin-top: 4px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); margin-top: var(--e3); }
+.opciones { display: grid; gap: 6px; margin-top: var(--e3); }
+.opciones.tres { grid-template-columns: repeat(3, 1fr); }
+.opciones button {
+  min-height: 44px; padding: 6px 8px; border-radius: var(--radio-sm); border: 1px solid var(--borde); background: var(--sup);
+  font-size: 14px; font-weight: 600; color: var(--tinta-2); line-height: 1.25; text-align: center;
+}
+.opciones button[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-fondo); color: var(--azul-texto); }
+.aforo { margin-top: var(--e3); font-size: 15px; }
+.aforo b { color: var(--azul-texto); }
+#veredicto { margin-top: var(--e4); }
+#veredicto ul { margin: var(--e2) 0 0 20px; font-size: 15px; line-height: 1.5; }
+#veredicto li { margin: 3px 0; }
+
+/* — Tabla — */
+.tabla-scroll table { min-width: 560px; font-size: 14px; }
+.tabla-scroll th, .tabla-scroll td { padding: 10px 12px; }
+.si { color: var(--bien); font-weight: 600; white-space: nowrap; }
+.no { color: var(--critico); font-weight: 600; white-space: nowrap; }
+.pr { color: var(--alerta); font-weight: 600; }
+
+/* — Mapa — */
+.buscar { display: flex; gap: var(--e2); margin: 0 0 var(--e2); }
+.buscar input { flex: 1; min-width: 0; }
+.buscar button { flex: none; min-height: 44px; }
+#resultado { font-size: 15px; color: var(--tinta-2); min-height: 1.5em; margin-bottom: var(--e2); }
+#resultado .v { font-weight: 700; }
+#mapa { height: 62vh; min-height: 380px; border: 1px solid var(--borde); border-radius: var(--radio); }
+.leyenda { list-style: none; margin-top: var(--e3); }
+.leyenda li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--linea); font-size: 14px; line-height: 1.45; }
+.leyenda li:first-child { border-top: 0; }
+.leyenda b { display: block; font-size: 15px; }
+.leyenda span.d { color: var(--tinta-2); }
+.sw { flex: 0 0 22px; height: 22px; border-radius: 5px; border: 2px solid; margin-top: 1px; }
+.sw.rayas { background: repeating-linear-gradient(45deg, rgba(196,39,31,.55) 0 3px, rgba(196,39,31,.12) 3px 7px); }
+.ok { color: var(--bien); } .warn { color: var(--alerta); } .grave { color: var(--grave); } .crit { color: var(--critico); } .gris { color: var(--tinta-3); }
+.leaflet-container { font-family: var(--font); }
+.leaflet-popup-content { font-size: 14px; line-height: 1.45; }
+.leaflet-popup-content b.t { display: block; font-size: 15px; margin-bottom: 4px; }
+
+.fuente { font-size: 13px; color: var(--tinta-3); margin-top: var(--e4); line-height: 1.55; }
+.fuente a { word-break: break-word; }
+.por-confirmar { font-size: 14px; }
+.por-confirmar li { margin: 6px 0 6px 20px; }
+
+footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; }
+footer p { max-width: none; }
+@media print { .pestanas, .acciones, .reiniciar, #mapa, .buscar { display: none; } .panel[hidden] { display: block; } }
+</style>
+<script src="../assets/ruta.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cabeza">
+  <span class="sello"><a href="../">Mónaco · Moto Detailing</a></span>
+  <h1>Uso del suelo en Medellín</h1>
+  <p class="sub">Revisa si en ese local se puede tener un lavadero de motos, antes de firmar el arriendo. Norma vigente al 30 de noviembre de 2026.</p>
+</header>
+
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+  <button role="tab" id="t-clave" aria-controls="clave" aria-selected="true">Clave</button>
+  <button role="tab" id="t-consultar" aria-controls="consultar" aria-selected="false" tabindex="-1">Consultar</button>
+  <button role="tab" id="t-resultado" aria-controls="resultado-p" aria-selected="false" tabindex="-1">Resultado</button>
+  <button role="tab" id="t-mapa" aria-controls="mapa-p" aria-selected="false" tabindex="-1">Mapa</button>
+  <button role="tab" id="t-chequeo" aria-controls="chequeo" aria-selected="false" tabindex="-1">Chequeo</button>
+</nav>
+
+<!-- ======================= 1. CLAVE ======================= -->
+<section class="panel" id="clave" role="tabpanel" aria-labelledby="t-clave">
+  <div class="caja">
+    <span class="estado" style="color:var(--azul-texto)">Lo primero</span>
+    <p>En Medellín, un lavadero necesita cinco «sí» antes de que firmes el arriendo.</p>
+  </div>
+
+  <ol class="cinco">
+    <li><b>La zona lo permite.</b> Lo dice el aplicativo gratis de la Alcaldía.<small>Pestaña «Consultar».</small></li>
+    <li><b>El lote mide 400 m² o más.</b> Se mide el terreno completo, no solo tu local.<small>Decreto 471 de 2018, art. 282, literal b.</small></li>
+    <li><b>En el edificio no vive nadie.</b> No se permite un lavadero en edificios que tengan vivienda.<small>Mismo artículo, literal a.</small></li>
+    <li><b>El predio no está en Conservación ni en Consolidación Nivel 4.</b><small>Mismo artículo. Lo ves en la pestaña «Mapa».</small></li>
+    <li><b>Las motos esperan adentro.</b> Ni en la calle ni en el antejardín.<small>Mismo artículo, literal d y parágrafo 2.</small></li>
+  </ol>
+
+  <div class="datos">
+    <div><div class="et">Consulta</div><div class="val">Gratis</div><div class="nt">En línea, al instante</div></div>
+    <div><div class="et">Concepto escrito</div><div class="val">$104.083</div><div class="nt">En curaduría, 2026</div></div>
+    <div><div class="et">Lote mínimo</div><div class="val">400 m²</div><div class="nt">Del terreno, no del local</div></div>
+  </div>
+
+  <details class="pleg">
+    <summary>Por qué vale la pena: la cuenta en plata</summary>
+    <div class="det">
+      <p>Un arriendo de $3.000.000 al mes son <b>$36.000.000</b> en un año, más la obra, que normalmente se queda en el local. Si después te niegan el uso del suelo, ese dinero ya está comprometido.</p>
+      <p>La consulta es gratis y el concepto escrito vale $104.083. Revisarlo antes de firmar cuesta menos del 1&nbsp;% de lo que arriesgas.</p>
+      <p>Si abres donde el uso del suelo no lo permite, el Código de Policía (Ley 1801 de 2016, art. 92, numeral 12) pone multa tipo 4, de 16 salarios mínimos diarios (unos $934.000 en 2026), y <b>suspensión definitiva</b>: te cierran el negocio en ese local.</p>
+    </div>
+  </details>
+
+  <details class="pleg">
+    <summary>Lo que cambia frente a Bogotá</summary>
+    <div class="det">
+      <p>En Medellín el lavadero es una «actividad económica singular» de alto impacto (Decreto 471 de 2018, art. 282, que desarrolla el art. 256 del Acuerdo 48 de 2014). Por eso, además de la zona, la norma pide lote mínimo, edificio sin vivienda y el Protocolo Ambiental y Urbanístico (PAU): manejar el ruido, el agua sucia, los químicos, el parqueo y los horarios.</p>
+      <p>El área de lavado debe ser impermeable, con pendiente mínima del 2&nbsp;%, y el agua debe pasar por rejillas, trampa de grasas y arenas, desarenador y una caja de inspección antes del alcantarillado (art. 282, literales e y f).</p>
+    </div>
+  </details>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="consultar">Empezar la consulta →</button>
+  </div>
+</section>
+
+<!-- ======================= 2. CONSULTAR ======================= -->
+<section class="panel" id="consultar" role="tabpanel" aria-labelledby="t-consultar" hidden>
+  <h2>Consulta en el aplicativo de la Alcaldía</h2>
+  <p class="intro">Toma 5 minutos y es gratis. Ten a mano la dirección exacta del local, o la matrícula inmobiliaria, que te la da el dueño.</p>
+
+  <div class="campo">
+    <label for="dir">Dirección del local</label>
+    <div class="fila">
+      <input id="dir" type="text" placeholder="Ej.: Carrera 43A # 1-50" autocomplete="off">
+      <button class="boton-linea" type="button" id="copiar-dir">Copiar</button>
+    </div>
+    <div class="aviso-copia" id="aviso-dir" aria-live="polite"></div>
+  </div>
+
+  <div class="acciones" style="margin-top:0">
+    <a class="boton" id="abrir-app" href="https://www.medellin.gov.co/mapgis9/mapa.jsp?aplicacion=39" target="_blank" rel="noopener">Abrir el aplicativo oficial ↗</a>
+  </div>
+
+  <div class="progreso"><span id="cuenta-pasos">0 de 6 pasos</span><div class="barra"><i id="barra-pasos"></i></div></div>
+  <ol class="pasos" id="lista-pasos">
+    <li><label><input type="checkbox"><span>A la derecha, en la pestaña <span class="q">Uso Suelo</span>, deja marcado <span class="q">Dirección</span>, pega la dirección y toca <span class="q">Buscar</span>. Si te salen varios lotes, escoge el tuyo en la lista. También puedes buscar por matrícula.</span></label></li>
+    <li><label><input type="checkbox"><span>En <span class="q">Actividades urbanas</span> escribe <b>lavaderos</b>. Salen tres opciones: escoge <span class="q">Parqueaderos y lavaderos de vehículos livianos a nivel</span>. Esta es la actividad del lavado.</span></label></li>
+    <li><label><input type="checkbox"><span>Borra, escribe <b>servicios al veh</b> y escoge <span class="q">Servicios al vehículo liviano</span>. Es la que corresponde a los códigos CIIU 4520 y 4542. Si no aparece, borra todo y vuelve a escribir despacio.</span></label></li>
+    <li><label><input type="checkbox"><span>En la columna <span class="q">Estado</span> de cada fila, escoge <span class="q">nuevo</span>.</span></label></li>
+    <li><label><input type="checkbox"><span>Toca <span class="q">Iniciar análisis</span>. Te sale el «Resumen de actividades». <b>Tómale pantallazo.</b></span></label></li>
+    <li><label><input type="checkbox"><span>Toca <span class="q">Generar Concepto PDF</span>. Te pide nombre, documento, teléfono y correo, y lo puedes descargar o recibir por correo. Trae las condiciones ambientales y urbanísticas. Guárdalo.</span></label></li>
+  </ol>
+  <button class="reiniciar" type="button" id="reiniciar-pasos">Volver a empezar</button>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="resultado-p">Ya tengo el resultado →</button>
+  </div>
+
+  <details class="pleg">
+    <summary>Video oficial: cómo usar el aplicativo</summary>
+    <div class="det">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qcGUgmShEvE" title="Tutorial sobre el aplicativo concepto de usos del suelo, Alcaldía de Medellín" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p>Alcaldía de Medellín. Si no carga, <a href="https://www.youtube.com/watch?v=qcGUgmShEvE" target="_blank" rel="noopener">ábrelo en YouTube ↗</a>.</p>
+    </div>
+  </details>
+
+  <details class="pleg">
+    <summary>Si el aplicativo no carga</summary>
+    <div class="det">
+      <p>Ábrelo desde la <a href="https://www.medellin.gov.co/es/transparencia/plan-de-ordenamiento-territorial-de-medellin/" target="_blank" rel="noopener">página del POT de la Alcaldía ↗</a>, botón «Consulta usos del suelo». El enlace directo a la herramienta suelta (UsoSuelos.html) abre la pantalla pero no carga las actividades: usa siempre el visor completo.</p>
+      <p>Para ver la norma del predio sin iniciar sesión también está <a href="https://www.medellin.gov.co/statements/herramientas/consulta-pot" target="_blank" rel="noopener">Consulta Normativa ↗</a>, que compara el POT vigente con la revisión de 2026.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= 3. RESULTADO ======================= -->
+<section class="panel" id="resultado-p" role="tabpanel" aria-labelledby="t-resultado" hidden>
+  <h2>Lee tu resultado</h2>
+  <p class="intro">Responde con lo que te salió. Al final te decimos si sigues, preguntas o no firmas.</p>
+
+  <div class="preg">
+    <div class="t">1. ¿Qué tan grande es tu lavadero?</div>
+    <div class="a">El aplicativo clasifica por «aforo»: metros construidos y personas al mismo tiempo (clientes y equipo).</div>
+    <div class="dos">
+      <div><label for="m2">Metros construidos</label><input id="m2" type="number" inputmode="numeric" min="1" placeholder="Ej.: 100"></div>
+      <div><label for="pers">Personas a la vez</label><input id="pers" type="number" inputmode="numeric" min="1" placeholder="Ej.: 10"></div>
+    </div>
+    <div class="aforo" id="aforo" aria-live="polite">Escribe los metros para saber qué fila mirar.</div>
+  </div>
+
+  <div class="preg" data-pregunta="lav">
+    <div class="t">2. En «Parqueaderos y lavaderos de vehículos livianos a nivel», ¿qué dice tu fila?</div>
+    <div class="opciones tres">
+      <button type="button" data-v="si" aria-pressed="false">Permitido</button>
+      <button type="button" data-v="no" aria-pressed="false">Prohibido</button>
+      <button type="button" data-v="sol" aria-pressed="false">Otra cosa</button>
+    </div>
+  </div>
+
+  <div class="preg" data-pregunta="svl">
+    <div class="t">3. En «Servicios al vehículo liviano», ¿qué dice tu fila?</div>
+    <div class="opciones tres">
+      <button type="button" data-v="si" aria-pressed="false">Permitido</button>
+      <button type="button" data-v="no" aria-pressed="false">Prohibido</button>
+      <button type="button" data-v="sol" aria-pressed="false">Otra cosa</button>
+    </div>
+  </div>
+
+  <div class="preg" data-pregunta="lote">
+    <div class="t">4. ¿El lote completo mide 400 m² o más?</div>
+    <div class="a">El área del terreno sale en el certificado de tradición y libertad o en la escritura. Pídeselos al dueño.</div>
+    <div class="opciones tres">
+      <button type="button" data-v="si" aria-pressed="false">Sí</button>
+      <button type="button" data-v="no" aria-pressed="false">No</button>
+      <button type="button" data-v="ns" aria-pressed="false">No sé</button>
+    </div>
+  </div>
+
+  <div class="preg" data-pregunta="viv">
+    <div class="t">5. ¿En el edificio hay apartamentos o vive alguien?</div>
+    <div class="opciones tres">
+      <button type="button" data-v="si" aria-pressed="false">Sí</button>
+      <button type="button" data-v="no" aria-pressed="false">No</button>
+      <button type="button" data-v="ns" aria-pressed="false">No sé</button>
+    </div>
+  </div>
+
+  <div class="preg" data-pregunta="trat">
+    <div class="t">6. ¿El predio cae en una zona roja rayada del mapa (Conservación o Consolidación Nivel 4)?</div>
+    <div class="a">Búscalo en la pestaña «Mapa».</div>
+    <div class="opciones tres">
+      <button type="button" data-v="si" aria-pressed="false">Sí</button>
+      <button type="button" data-v="no" aria-pressed="false">No</button>
+      <button type="button" data-v="ns" aria-pressed="false">No sé</button>
+    </div>
+  </div>
+
+  <div id="veredicto" aria-live="polite"></div>
+  <button class="reiniciar" type="button" id="reiniciar-res">Borrar respuestas</button>
+
+  <h3>Si te sale esto, significa esto y haces esto</h3>
+  <details class="pleg">
+    <summary><span><span class="si">Permitido</span> en las dos actividades</span></summary>
+    <div class="det"><p>La zona admite un lavadero de tu tamaño. Ahora revisa lote, vivienda y tratamiento (preguntas 4 a 6). Si todo da, pide el concepto escrito en una curaduría antes de firmar.</p></div>
+  </details>
+  <details class="pleg">
+    <summary><span><span class="si">Permitido</span> el lavado, <span class="no">prohibido</span> los servicios al vehículo</span></summary>
+    <div class="det"><p>El lavado cabe, pero los servicios de taller con los códigos 4520 y 4542 no. Nada de mecánica en ese local. Antes de inscribirte en la Cámara de Comercio, habla con tu asesor MONACO sobre qué código CIIU registrar.</p></div>
+  </details>
+  <details class="pleg">
+    <summary><span><span class="no">Prohibido</span> el lavado</span></summary>
+    <div class="det"><p>No firmes. En esa dirección no se permite un lavadero de ese tamaño. Si es por los metros, un local más pequeño en la misma zona podría servir: vuelve a consultar con el tamaño nuevo.</p></div>
+  </details>
+  <details class="pleg">
+    <summary><span class="pr">«Ingresar solicitud» o «instrumento de planificación»</span></summary>
+    <div class="det"><p>El aplicativo no da la respuesta automática. Pasa en predios con uso dotacional o dentro de un plan parcial u otro instrumento, que «requiere mayor análisis». El aplicativo te ofrece radicar la solicitud ahí mismo. No firmes hasta tener la respuesta por escrito.</p></div>
+  </details>
+  <details class="pleg">
+    <summary><span class="pr">No encuentra la dirección</span></summary>
+    <div class="det"><p>Prueba con la matrícula inmobiliaria o con «Búsqueda en mapa». Escribe la dirección como en el recibo de servicios, por ejemplo «CR 43A #1-50».</p></div>
+  </details>
+
+  <p class="subt">Lo que muestra el aplicativo por zona (prueba del 30-nov-2026)</p>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Zona del POT</th><th>Lavado · hasta 100 m²</th><th>Lavado · hasta 400 m²</th><th>Servicios al vehículo · hasta 100 m²</th><th>Servicios al vehículo · hasta 400 m²</th></tr></thead>
+      <tbody>
+        <tr><td><b>Alta mixtura</b>: centralidades, corredores y actividad económica en transformación</td><td class="si">Permitido</td><td class="si">Permitido</td><td class="si">Permitido</td><td class="si">Permitido</td></tr>
+        <tr><td><b>Media mixtura</b>: zonas de transición y comercio barrial</td><td class="si">Permitido</td><td class="si">Permitido</td><td class="si">Permitido</td><td class="no">Prohibido</td></tr>
+        <tr><td><b>Baja mixtura</b>: zonas predominantemente residenciales</td><td class="si">Permitido</td><td class="no">Prohibido</td><td class="no">Prohibido</td><td class="no">Prohibido</td></tr>
+        <tr><td><b>Uso dotacional</b></td><td class="pr" colspan="4">«Ingresar solicitud»: la Alcaldía lo estudia caso por caso</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fuente">Resultado del aplicativo oficial para un predio de muestra de cada zona, consultado por MONACO el 30 de noviembre de 2026. «Hasta 100 m²» es el aforo tipo 1 (menos de 25 personas) y «hasta 400 m²» el tipo 2 (26 a 100 personas). En alta mixtura también salió «Permitido» el tipo 3 (hasta 800 m²) en las dos actividades. Que diga «Permitido» no basta: el lote de 400 m², el edificio sin vivienda y el tratamiento se revisan aparte.</p>
+</section>
+
+<!-- ======================= 4. MAPA ======================= -->
+<section class="panel" id="mapa-p" role="tabpanel" aria-labelledby="t-mapa" hidden>
+  <h2>Dónde buscar local</h2>
+  <p class="intro">Zonas de uso del suelo del POT de Medellín. Acerca el mapa y toca tu predio para ver qué permite. Es un mapa de orientación: lo que manda es el aplicativo y el concepto de la curaduría.</p>
+  <form class="buscar" id="f" role="search">
+    <label for="q" style="position:absolute;left:-9999px">Dirección o barrio</label>
+    <input id="q" type="search" placeholder="Ej.: Carrera 43A # 1-50" autocomplete="off" enterkeyhint="search">
+    <button class="boton" type="submit">Buscar</button>
+  </form>
+  <div id="resultado" aria-live="polite"></div>
+  <div id="mapa" aria-label="Mapa de zonas de uso del suelo de Medellín"></div>
+
+  <ul class="leyenda">
+    <li><span class="sw" style="background:rgba(19,122,51,.35);border-color:#137A33"></span><div><b class="ok">Verde · Permitido</b><span class="d">Alta mixtura. Lavado y servicios al vehículo permitidos hasta 800 m².</span></div></li>
+    <li><span class="sw" style="background:rgba(154,103,0,.35);border-color:#9A6700"></span><div><b class="warn">Amarillo · Solo locales pequeños</b><span class="d">Media mixtura. Lavado hasta 400 m²; servicios al vehículo solo hasta 100 m².</span></div></li>
+    <li><span class="sw" style="background:rgba(180,80,30,.3);border-color:#B4501E"></span><div><b class="grave">Naranja · Casi siempre no</b><span class="d">Baja mixtura, residencial. Servicios al vehículo prohibidos; lavado solo hasta 100 m². Y si en el edificio vive alguien, no se permite.</span></div></li>
+    <li><span class="sw rayas" style="border-color:#C4271F"></span><div><b class="crit">Rojo rayado · No permitido</b><span class="d">Tratamiento de Conservación o Consolidación Nivel 4. El art. 282 no deja poner lavaderos ahí.</span></div></li>
+    <li><span class="sw" style="background:rgba(110,110,115,.3);border-color:#6E6E73"></span><div><b class="gris">Gris · Consulta formal</b><span class="d">Uso dotacional o espacio público proyectado. No buscar local ahí sin concepto escrito.</span></div></li>
+    <li><span class="sw" style="background:#fff;border-color:#D2D2D7"></span><div><b>Sin color</b><span class="d">Parques, quebradas, vías y suelo rural. No buscar ahí.</span></div></li>
+  </ul>
+  <p class="fuente"><b>El mapa no sabe</b> cuánto mide el lote ni si en el edificio vive alguien: eso lo revisas tú (pestaña «Resultado»).<br>
+  Capas oficiales del Departamento Administrativo de Planeación de Medellín (servicio de mapas protocolizado del Acuerdo 48 de 2014): «Usos generales del suelo urbano» y «Tratamientos urbanos». Descargadas el 30 de noviembre de 2026 y simplificadas para el celular: el borde exacto se ve en el aplicativo. Mapa base © colaboradores de OpenStreetMap. Búsqueda de direcciones: Nominatim (aproximada).</p>
+</section>
+
+<!-- ======================= 5. CHEQUEO ======================= -->
+<section class="panel" id="chequeo" role="tabpanel" aria-labelledby="t-chequeo" hidden>
+  <h2>Lista de chequeo antes de firmar</h2>
+  <div class="progreso"><span id="cuenta-chk">0 de 8 listos</span><div class="barra"><i id="barra-chk"></i></div></div>
+  <ol class="pasos" id="lista-chk">
+    <li><label><input type="checkbox"><span><b>Pantallazo del aplicativo</b> con las dos actividades en «Permitido» para tu tamaño.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Certificado de tradición y libertad</b> del predio, con el área del lote: 400 m² o más.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Confirmaste que nadie vive en el edificio</b>: sin apartamentos arriba ni atrás.</span></label></li>
+    <li><label><input type="checkbox"><span><b>El predio no está</b> en Conservación ni en Consolidación Nivel 4 (pestaña «Mapa»).</span></label></li>
+    <li><label><input type="checkbox"><span><b>Caben las motos en espera adentro</b>, sin usar la calle ni el antejardín.</span></label></li>
+    <li><label><input type="checkbox"><span><b>El dueño autoriza por escrito</b> el piso impermeable, los desagües y la trampa de grasas y arenas.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Concepto de uso del suelo de una curaduría</b> ($104.083), pedido para «Lavado y detailing de motocicletas».</span></label></li>
+    <li><label><input type="checkbox"><span><b>Le mandaste todo a tu asesor MONACO</b> antes de firmar.</span></label></li>
+  </ol>
+  <button class="reiniciar" type="button" id="reiniciar-chk">Volver a empezar</button>
+
+  <h3>El papel que sirve de prueba</h3>
+  <details class="pleg" open>
+    <summary>Concepto de uso del suelo en una curaduría</summary>
+    <div class="det">
+      <p><b>Cuesta $104.083</b> (tarifa 2026 de la Curaduría Primera: 1,67 UVT más IVA). El <b>concepto de norma urbanística</b>, más completo porque además trae alturas y retiros, cuesta $519.791.</p>
+      <p>La Curaduría Primera pide el formulario «Solicitud otras actuaciones» con dirección, destinación, área aproximada y matrícula inmobiliaria, más copia del predial o del certificado de tradición. Las otras curadurías pueden pedir algo distinto: pregunta antes.</p>
+      <p><b>Ojo:</b> ni el aplicativo ni el concepto «otorgan derechos» (Decreto 1077 de 2015, art. 2.2.6.1.3.1). Sirven de constancia, no de licencia.</p>
+      <p>Medellín tiene cuatro curadurías: <a href="https://curaduria1medellin.com/" target="_blank" rel="noopener">Primera ↗</a> · <a href="https://c2medellin.co/concepto-de-usos-del-suelo/" target="_blank" rel="noopener">Segunda ↗</a> · <a href="https://curaduria3medellin.com.co/" target="_blank" rel="noopener">Tercera ↗</a> · la Cuarta, en el Edificio Colpatria, piso 9 (<a href="https://www.medellin.gov.co/es/secretaria-gestion-y-control-territorial/curadurias-urbanas-de-medellin/" target="_blank" rel="noopener">lista oficial ↗</a>).</p>
+    </div>
+  </details>
+
+  <h3>Lo que se cruza con el uso del suelo</h3>
+  <details class="pleg">
+    <summary>Agua sucia: trampa y caracterización</summary>
+    <div class="det">
+      <p>Si el agua va al alcantarillado de EPM <b>no necesitas permiso de vertimientos</b> (Ley 1955 de 2019, art. 13; Resolución Metropolitana 1583 de 2019). Sí debes cumplir los límites de la Resolución 631 de 2015 y entregarle a EPM la caracterización del agua, hecha por un laboratorio acreditado.</p>
+      <p>Para el lavadero, la norma de Medellín exige rejillas, trampa de grasas y arenas, desarenador y caja de inspección (Decreto 471 de 2018, art. 282, literal f). <a href="../vertimientos-y-lodos/">Ver el manual de vertimientos →</a></p>
+    </div>
+  </details>
+  <details class="pleg">
+    <summary>Bomberos</summary>
+    <div class="det">
+      <p>Desde mayo de 2026, el certificado de inspección de seguridad humana se autogestiona en línea en <a href="https://sigesh.medellin.gov.co/sign-in" target="_blank" rel="noopener">SIGESH ↗</a> para locales de hasta 100 m² con actividad de riesgo bajo. Si un lavadero cuenta como riesgo bajo está por confirmar: pregúntalo al entrar. <a href="../bomberos/">Ver el manual de Bomberos →</a></p>
+    </div>
+  </details>
+  <details class="pleg">
+    <summary>Aviso de la fachada</summary>
+    <div class="det">
+      <p>Un aviso de menos de 8 m² se registra con el formulario SUIT-5714 («Solicitud de avisos»), de forma presencial en la Subsecretaría de Espacio Público o virtual, y exige estar inscrito en la Cámara de Comercio. Responden en 60 días hábiles y luego se paga el impuesto por publicidad que liquide Hacienda (<a href="https://www.medellin.gov.co/es/tramites-y-servicios/registro-de-la-publicidad-exterior-visual/" target="_blank" rel="noopener">trámite oficial ↗</a>).</p>
+    </div>
+  </details>
+
+  <h3>Por confirmar</h3>
+  <ul class="por-confirmar">
+    <li><b>La revisión del POT:</b> el Concejo la aprobó el 4 de noviembre de 2026 y no consta que el alcalde ya la haya firmado. Cuando entre en vigencia pueden cambiar las zonas, así que repite la consulta antes de firmar.</li>
+    <li><b>Local dentro de un lote grande:</b> si los 400 m² se cuentan sobre todo el lote cuando el lavadero ocupa solo una parte. Pídelo en el concepto de la curaduría.</li>
+    <li><b>Código CIIU:</b> el DANE nombra el «lavado y encerado» en el 4520 (vehículos automotores) y el lavado de vehículos en general en la introducción de la división 45; el 4542 (motocicletas) no lo menciona. Confírmalo con tu asesor y con la Cámara de Comercio.</li>
+    <li><b>Plazo del concepto:</b> las curadurías no lo publican en su web, pero la norma nacional da 15 días hábiles desde el día siguiente a la radicación (Decreto 1077 de 2015, art. 2.2.6.1.3.1, parágrafo 2). Pregúntalo al radicar.</li>
+  </ul>
+
+  <p class="fuente"><b>Fuentes.</b>
+    <a href="https://www.medellin.gov.co/normograma/docs/astrea/docs/d_alcamed_0471_2018.htm" target="_blank" rel="noopener">Decreto 471 de 2018, art. 282 (lavaderos) y art. 151 (estudio de movilidad)</a> ·
+    Acuerdo 48 de 2014, POT, arts. 255, 256 y 267 ·
+    <a href="https://www.medellin.gov.co/mapgis9/mapa.jsp?aplicacion=39" target="_blank" rel="noopener">aplicativo «Consulta Uso Suelo Acuerdo 048»</a> ·
+    <a href="https://curaduria1medellin.com/descargas/expensas.pdf" target="_blank" rel="noopener">tarifas 2026 de la Curaduría Primera</a> ·
+    <a href="https://www.medellin.gov.co/es/sala-de-prensa/noticias/el-concejo-de-medellin-aprobo-el-proyecto-de-acuerdo-para-la-revision-del-pot/" target="_blank" rel="noopener">aprobación de la revisión del POT (Concejo, 4-nov-2026)</a> ·
+    <a href="https://www.medellin.gov.co/es/sala-de-prensa/noticias/ahora-el-certificado-de-bomberos-para-establecimientos-en-medellin-puede-autogestionarse-en-linea/" target="_blank" rel="noopener">Bomberos en línea (5-may-2026)</a> ·
+    <a href="https://www.epm.com.co/clientesyusuarios/aguas/empresa/tratamiento-de-aguas-residuales-no-domesticas/" target="_blank" rel="noopener">EPM, aguas no domésticas</a> ·
+    <a href="https://www.dane.gov.co/files/sen/nomenclatura/ciiu/CIIU_Rev_4_AC2022.pdf" target="_blank" rel="noopener">CIIU Rev. 4 A.C. 2022 (DANE)</a>.
+  </p>
+
+  <div class="acciones">
+    <a class="boton-linea" href="../uso-de-suelo/">Manual general de uso del suelo</a>
+    <a class="boton-linea" href="../checklist-local/">Checklist del local</a>
+  </div>
+</section>
+
+<footer>
+  <p><b>MONACO · Moto Detailing.</b> Guía para asesorados. Verificada contra fuentes oficiales el 30 de noviembre de 2026. Esta página te explica cómo revisar; lo que vale es el concepto de la curaduría o de la Alcaldía. Si algo no coincide con lo que te dicen en ventanilla, avísale a tu asesor MONACO.</p>
+</footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  "use strict";
+  function guardarLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function leerLS(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function $(id) { return document.getElementById(id); }
+  function cada(lista, fn) { Array.prototype.forEach.call(lista, fn); }
+
+  /* ---------- Pestañas ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var ids = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
+  var mapaListo = false;
+  function mostrar(id, enfocar) {
+    if (ids.indexOf(id) < 0) id = 'clave';
+    tabs.forEach(function (t) {
+      var sel = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.tabIndex = sel ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !sel;
+      if (sel && enfocar) t.focus();
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+    if (id === 'mapa-p') iniciarMapa();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { mostrar(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      mostrar(ids[(i + d + ids.length) % ids.length], true);
+    });
+  });
+  cada(document.querySelectorAll('[data-ir]'), function (b) {
+    b.addEventListener('click', function () { mostrar(b.getAttribute('data-ir')); });
+  });
+
+  /* ---------- Copiar ---------- */
+  function avisar(el, m) { el.textContent = m; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ''; }, 3000); }
+  function copiar(texto, el) {
+    function vieja() {
+      var t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t); avisar(el, ok ? '✓ Copiado' : 'No se pudo copiar: selecciónalo y cópialo a mano.');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(function () { avisar(el, '✓ Copiado'); }, vieja);
+    else vieja();
+  }
+
+  /* ---------- Dirección (queda solo en este celular) ---------- */
+  var DIR = 'uso-suelo-medellin-dir';
+  var dir = $('dir');
+  dir.value = leerLS(DIR, '');
+  dir.addEventListener('input', function () { guardarLS(DIR, dir.value); });
+  $('copiar-dir').addEventListener('click', function () {
+    if (!dir.value.trim()) { avisar($('aviso-dir'), 'Escribe primero la dirección.'); dir.focus(); return; }
+    copiar(dir.value.trim(), $('aviso-dir'));
+  });
+
+  /* ---------- Listas con casillas ---------- */
+  function lista(idLista, idCuenta, idBarra, idReiniciar, clave, sufijo) {
+    var cajas = document.querySelectorAll('#' + idLista + ' input[type=checkbox]');
+    function contar() {
+      var n = 0, v = [];
+      cada(cajas, function (c) { if (c.checked) n++; v.push(c.checked); });
+      $(idCuenta).textContent = n + ' de ' + cajas.length + ' ' + sufijo;
+      $(idBarra).style.width = (n / cajas.length * 100) + '%';
+      guardarLS(clave, v);
+    }
+    var previo = leerLS(clave, []);
+    cada(cajas, function (c, i) { c.checked = !!previo[i]; c.addEventListener('change', contar); });
+    $(idReiniciar).addEventListener('click', function () { cada(cajas, function (c) { c.checked = false; }); contar(); });
+    contar();
+  }
+  lista('lista-pasos', 'cuenta-pasos', 'barra-pasos', 'reiniciar-pasos', 'uso-suelo-medellin-pasos-v1', 'pasos');
+  lista('lista-chk', 'cuenta-chk', 'barra-chk', 'reiniciar-chk', 'uso-suelo-medellin-chequeo-v1', 'listos');
+
+  /* ---------- Lector de resultado ---------- */
+  var RES = 'uso-suelo-medellin-resultado-v1';
+  var r = leerLS(RES, {});
+  var m2 = $('m2'), pers = $('pers');
+  if (r.m2) m2.value = r.m2;
+  if (r.pers) pers.value = r.pers;
+  var TIPOS = {
+    1: 'Aforo tipo 1: menos de 25 personas y hasta 100 m²',
+    2: 'Aforo tipo 2: de 26 a 100 personas y hasta 400 m²',
+    3: 'Aforo tipo 3: de 101 a 200 personas y hasta 800 m²',
+    4: 'Aforo tipo 4: 201 personas o más, o más de 800 m²'
+  };
+  function tipoAforo() {
+    var a = parseFloat(m2.value), p = parseFloat(pers.value);
+    if (!(a > 0)) return 0;
+    var ta = a <= 100 ? 1 : a <= 400 ? 2 : a <= 800 ? 3 : 4;
+    var tp = !(p > 0) ? 1 : p < 25 ? 1 : p <= 100 ? 2 : p <= 200 ? 3 : 4; /* «Menor a 25» es tipo 1; con 25 justas se toma el tipo 2, lo conservador */
+    return Math.max(ta, tp);
+  }
+  cada(document.querySelectorAll('[data-pregunta]'), function (bloque) {
+    var k = bloque.getAttribute('data-pregunta');
+    cada(bloque.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', r[k] === b.getAttribute('data-v') ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        r[k] = r[k] === b.getAttribute('data-v') ? null : b.getAttribute('data-v');
+        cada(bloque.querySelectorAll('button'), function (o) { o.setAttribute('aria-pressed', r[k] === o.getAttribute('data-v') ? 'true' : 'false'); });
+        actualizar();
+      });
+    });
+  });
+  m2.addEventListener('input', actualizar);
+  pers.addEventListener('input', actualizar);
+  $('reiniciar-res').addEventListener('click', function () {
+    r = {}; m2.value = ''; pers.value = '';
+    cada(document.querySelectorAll('[data-pregunta] button'), function (o) { o.setAttribute('aria-pressed', 'false'); });
+    actualizar();
+  });
+
+  function caja(clase, etiqueta, frase, puntos) {
+    var color = { bien: 'var(--bien)', alerta: 'var(--alerta)', critico: 'var(--critico)', neutro: 'var(--tinta-3)' }[clase];
+    return '<div class="caja ' + clase + '"><span class="estado" style="color:' + color + '">' + etiqueta + '</span><p>' + frase + '</p>' +
+      (puntos.length ? '<ul>' + puntos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+  function actualizar() {
+    r.m2 = m2.value; r.pers = pers.value;
+    guardarLS(RES, r);
+    var t = tipoAforo();
+    $('aforo').innerHTML = t ? 'Mira la fila <b>«' + TIPOS[t] + '»</b> en las dos actividades.' : 'Escribe los metros para saber qué fila mirar.';
+    var rojo = [], amarillo = [], falta = [];
+    if (r.lav === 'no') rojo.push('El aplicativo prohíbe el lavado en esa dirección para tu tamaño.');
+    if (r.viv === 'si') rojo.push('El edificio tiene vivienda: el art. 282 no permite lavaderos ahí.');
+    if (r.lote === 'no') rojo.push('El lote mide menos de 400 m², el mínimo del art. 282.');
+    if (r.trat === 'si') rojo.push('El predio está en Conservación o Consolidación Nivel 4: no se permiten lavaderos.');
+    if (r.lav === 'sol') amarillo.push('El lavado no sale «Permitido»: radica la solicitud y espera la respuesta escrita.');
+    if (r.svl === 'no') amarillo.push('Los servicios al vehículo están prohibidos: solo lavado, nada de taller. Define el código CIIU con tu asesor antes de ir a la Cámara.');
+    if (r.svl === 'sol') amarillo.push('Los servicios al vehículo no salen «Permitido»: confírmalo por escrito.');
+    if (r.lote === 'ns') amarillo.push('Falta el área del lote: pídele al dueño el certificado de tradición.');
+    if (r.viv === 'ns') amarillo.push('Falta confirmar si alguien vive en el edificio.');
+    if (r.trat === 'ns') amarillo.push('Falta mirar el tratamiento en la pestaña «Mapa».');
+    if (!t) falta.push('los metros del local');
+    if (!r.lav) falta.push('la pregunta 2');
+    if (!r.svl) falta.push('la pregunta 3');
+    if (!r.lote) falta.push('la pregunta 4');
+    if (!r.viv) falta.push('la pregunta 5');
+    if (!r.trat) falta.push('la pregunta 6');
+    var html;
+    if (rojo.length) html = caja('critico', 'No firmes', 'Ese local no sirve para el lavadero, o no sin cambiar algo de fondo.', rojo.concat(amarillo));
+    else if (falta.length) html = caja('neutro', 'Faltan respuestas', 'Te falta: ' + falta.join(', ') + '.', amarillo);
+    else if (amarillo.length) html = caja('alerta', 'Pregunta antes de firmar', 'Todavía no es un sí. Resuelve esto y mándaselo a tu asesor MONACO:', amarillo);
+    else html = caja('bien', 'Puedes avanzar', 'Va bien. Antes de firmar, pide el concepto de uso del suelo en una curaduría ($104.083) y guárdalo junto al pantallazo.', ['Cumple el Protocolo Ambiental y Urbanístico: ruido, agua sucia, químicos, parqueo adentro y horarios.', 'Para la licencia, todo lavadero, sin importar el tamaño, debe demostrar que no afecta la movilidad de la zona (Decreto 471 de 2018, art. 151).']);
+    $('veredicto').innerHTML = html;
+  }
+  actualizar();
+
+  /* ---------- Mapa ---------- */
+  var GRUPO = { 31: 'alta', 32: 'alta', 33: 'alta', 21: 'media', 11: 'res', 60: 'dot', 50: 'epp', 99: 'trat' };
+  var NOMBRE = {
+    31: 'Alta mixtura · Áreas de actividad económica en transformación',
+    32: 'Alta mixtura · Centralidades y corredores con alta mixtura',
+    33: 'Alta mixtura · Centralidades con predominancia económica',
+    21: 'Media mixtura · Zonas de transición, centralidades dotacionales y comercio barrial',
+    11: 'Baja mixtura · Áreas predominantemente residenciales',
+    60: 'Uso dotacional',
+    50: 'Espacio público proyectado'
+  };
+  var EST = {
+    alta:  { c: '#137A33', o: .32, cl: 'ok',    t: 'Permitido', d: 'Lavado y servicios al vehículo permitidos hasta 800 m². Revisa aparte el lote de 400 m² y que nadie viva en el edificio.' },
+    media: { c: '#9A6700', o: .32, cl: 'warn',  t: 'Solo locales pequeños', d: 'Lavado permitido hasta 400 m²; servicios al vehículo solo hasta 100 m². Revisa aparte el lote de 400 m² y que nadie viva en el edificio.' },
+    res:   { c: '#B4501E', o: .22, cl: 'grave', t: 'Casi siempre no', d: 'Servicios al vehículo prohibidos; lavado solo hasta 100 m². En zona residencial casi siempre hay vivienda en el edificio, y ahí no se permite.' },
+    dot:   { c: '#6E6E73', o: .28, cl: 'gris',  t: 'Consulta formal', d: 'El aplicativo pide «Ingresar solicitud»: la Alcaldía lo estudia caso por caso.' },
+    epp:   { c: '#6E6E73', o: .28, cl: 'gris',  t: 'Consulta formal', d: 'Espacio público proyectado: el predio puede quedar afectado por una obra pública. No firmes sin concepto escrito.' },
+    trat:  { c: '#C4271F', o: .45, cl: 'crit',  t: 'No permitido', d: 'Tratamiento de Conservación o Consolidación Nivel 4: el Decreto 471 de 2018, art. 282, no deja poner lavaderos aquí.' }
+  };
+  var APP = '<a href="https://www.medellin.gov.co/mapgis9/mapa.jsp?aplicacion=39" target="_blank" rel="noopener">Confirmar en el aplicativo</a>';
+  var mapa, marca, ZONAS = null, cargando = null;
+  /* Las zonas (unos 2,4 MB) se bajan solo cuando se abre el mapa, para no gastar datos en el celular. */
+  function cargarZonas(listo) {
+    if (ZONAS) { listo(); return; }
+    if (!cargando) {
+      $('resultado').textContent = 'Cargando las zonas del mapa…';
+      cargando = fetch('zonas.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { ZONAS = d; $('resultado').textContent = ''; })
+        .catch(function () { cargando = null; $('resultado').textContent = 'No se pudieron cargar las zonas. Revisa la conexión y vuelve a abrir esta pestaña.'; });
+    }
+    cargando.then(function () { if (ZONAS) listo(); });
+  }
+  function nombre(p) { return p.c === 99 ? (p.t || 'Tratamiento') : (NOMBRE[p.c] || 'Zona'); }
+  function iniciarMapa() {
+    if (mapaListo) { setTimeout(function () { mapa.invalidateSize(); }, 60); return; }
+    if (typeof L === 'undefined') { $('resultado').textContent = 'El mapa no cargó. Revisa la conexión y vuelve a abrir esta pestaña.'; return; }
+    if (!ZONAS) { cargarZonas(iniciarMapa); return; }
+    mapaListo = true;
+    mapa = L.map('mapa', { preferCanvas: true }).setView([6.245, -75.58], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; colaboradores de OpenStreetMap' }).addTo(mapa);
+    var orden = ['res', 'media', 'alta', 'dot', 'epp', 'trat'];
+    var capas = {};
+    orden.forEach(function (g) {
+      capas[g] = L.geoJSON(ZONAS, {
+        filter: function (f) { return GRUPO[f.properties.c] === g; },
+        style: function () { var e = EST[g]; return g === 'trat' ? { color: e.c, weight: 2, fillColor: e.c, fillOpacity: e.o, dashArray: '4 3' } : { color: e.c, weight: 1, fillColor: e.c, fillOpacity: e.o }; },
+        onEachFeature: function (f, l) {
+          var e = EST[g];
+          l.bindPopup('<b class="t" style="color:' + e.c + '">' + e.t + '</b>' + nombre(f.properties) + '<br><br>' + e.d + '<br><br>' + APP);
+        }
+      }).addTo(mapa);
+    });
+    L.control.layers(null, {
+      'Verde · Permitido': capas.alta,
+      'Amarillo · Locales pequeños': capas.media,
+      'Naranja · Residencial': capas.res,
+      'Rojo rayado · No permitido': capas.trat,
+      'Gris · Consulta formal': L.layerGroup([capas.dot, capas.epp]).addTo(mapa)
+    }, { collapsed: true }).addTo(mapa);
+    setTimeout(function () { mapa.invalidateSize(); }, 60);
+  }
+
+  function enAnillo(x, y, r) { var d = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) { var xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) d = !d; } return d; }
+  function enPoligono(x, y, p) { if (!enAnillo(x, y, p[0])) return false; for (var k = 1; k < p.length; k++) { if (enAnillo(x, y, p[k])) return false; } return true; }
+  function enGeom(x, y, g) { if (g.type === 'Polygon') return enPoligono(x, y, g.coordinates); if (g.type === 'MultiPolygon') { for (var i = 0; i < g.coordinates.length; i++) if (enPoligono(x, y, g.coordinates[i])) return true; } return false; }
+  function zonasEn(x, y) { var out = []; ZONAS.features.forEach(function (f) { if (f.geometry && enGeom(x, y, f.geometry)) out.push(f.properties); }); return out; }
+
+  var out = $('resultado');
+  $('q').value = leerLS(DIR, '');
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var q = $('q').value.trim();
+    if (!q) return;
+    if (!mapaListo) { cargarZonas(function () { iniciarMapa(); $('f').requestSubmit ? $('f').requestSubmit() : null; }); return; }
+    out.textContent = 'Buscando…';
+    var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=co&viewbox=-75.72,6.38,-75.47,6.15&bounded=1&q=' + encodeURIComponent(q + ', Medellín');
+    fetch(url, { headers: { 'Accept-Language': 'es' } }).then(function (res) { return res.json(); }).then(function (d) {
+      if (!d.length) { out.innerHTML = 'No encontré esa dirección. Prueba con el barrio o una avenida cercana, o búscala en el aplicativo. ' + APP + '.'; return; }
+      var lat = +d[0].lat, lon = +d[0].lon;
+      if (marca) mapa.removeLayer(marca);
+      marca = L.marker([lat, lon]).addTo(mapa);
+      mapa.setView([lat, lon], 17);
+      /* El buscador suele poner el punto sobre la vía: si no cae en una zona, se miran los predios de alrededor (hasta 60 m). */
+      var zs = zonasEn(lon, lat), dist = 0;
+      if (!zs.length) {
+        var M = 1 / 111320;
+        busca: for (var rr = 15; rr <= 60; rr += 15) {
+          for (var a = 0; a < 16; a++) {
+            var ang = a * Math.PI / 8, z = zonasEn(lon + Math.cos(ang) * rr * M, lat + Math.sin(ang) * rr * M);
+            if (z.length) { zs = z; dist = rr; break busca; }
+          }
+        }
+      }
+      var trat = zs.filter(function (p) { return p.c === 99; })[0];
+      var uso = zs.filter(function (p) { return p.c !== 99; })[0];
+      var html;
+      if (trat) html = '<span class="v crit">No permitido</span> · ' + trat.t + '.';
+      else if (!uso) html = '<span class="v gris">Sin zona</span>: parque, vía, quebrada o suelo rural. No buscar ahí.';
+      else { var e = EST[GRUPO[uso.c]]; html = '<span class="v ' + e.cl + '">' + e.t + '</span> · ' + NOMBRE[uso.c] + '.'; }
+      out.innerHTML = (dist ? 'Aproximado, el predio más cercano (a unos ' + dist + ' m del punto): ' : 'Aproximado: ') + html + ' <b>Revisa que el pin quedó en tu local</b>: el buscador no entiende bien la numeración de Medellín y a veces lo pone en otro tramo de la calle. Si no quedó ahí, acerca el mapa y toca tu predio. ' + APP + '.';
+      marca.bindPopup('Aquí quedó la búsqueda. ¿Es tu local?').openPopup();
+    }).catch(function () { out.innerHTML = 'La búsqueda no respondió. Busca la dirección en el aplicativo. ' + APP + '.'; });
+  });
+
+  mostrar((location.hash || '#clave').slice(1));
+})();
+</script>
+</body>
+</html>
