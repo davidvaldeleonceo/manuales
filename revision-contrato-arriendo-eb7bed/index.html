@@ -450,7 +450,7 @@ footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; }
 
 <nav class="pestanas" role="tablist" aria-label="Secciones">
   <button role="tab" id="t-resumen" aria-controls="resumen" aria-selected="true">Resumen</button>
-  <button role="tab" id="t-alertas" aria-controls="alertas" aria-selected="false" tabindex="-1">Alertas <span class="cnt">11</span></button>
+  <button role="tab" id="t-alertas" aria-controls="alertas" aria-selected="false" tabindex="-1">Alertas <span class="cnt">8</span></button>
   <button role="tab" id="t-preguntas" aria-controls="preguntas" aria-selected="false" tabindex="-1">Preguntas</button>
   <button role="tab" id="t-mensaje" aria-controls="mensaje" aria-selected="false" tabindex="-1">Mensaje</button>
 </nav>
@@ -470,13 +470,13 @@ footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; }
 
   <p class="subt">No se firma sin cambiar</p>
   <ol class="minimo">
-    <li><b>El área:</b> que diga 100&nbsp;m² y traiga un plano firmado.</li>
-    <li><b>Las obras:</b> autorización firmada del cárcamo, la trampa de lodos, el enchape y el aviso.</li>
-    <li><b>El uso de suelo:</b> la consulta se hace antes de firmar, y si lo niegan se sale sin multa.</li>
-  </ol>
+        <li><b>El área:</b> que diga 100&nbsp;m² y no «mil metros».</li>
+        <li><b>La multa:</b> los 3 cánones solo por un incumplimiento grave; un retraso en el pago solo genera intereses.</li>
+        <li><b>La gracia:</b> 15 días sin canon desde la entrega, para las adecuaciones.</li>
+      </ol>
 
   <div class="acciones">
-    <button class="boton" data-ir="alertas">Ver las 11 alertas</button>
+    <button class="boton" data-ir="alertas">Ver las 8 alertas</button>
     <button class="boton-linea" data-ir="mensaje">Ir al mensaje</button>
   </div>
 </section>
@@ -484,114 +484,80 @@ footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; }
 <!-- ============================ ALERTAS ============================ -->
 <section class="panel" id="alertas" role="tabpanel" aria-labelledby="t-alertas" hidden>
   <h2>Alertas</h2>
-  <p class="intro">Toca una alerta para ver por qué cuesta plata y qué pedir.</p>
+  <p class="intro">Toca una alerta para ver por qué importa y qué pedir o revisar.</p>
 
   <div class="filtro" role="group" aria-label="Filtrar por nivel">
-    <button data-nivel="todas" aria-pressed="false">Todas 11</button>
-    <button data-nivel="alto" aria-pressed="true"><span class="punto alto"></span>Alto 3</button>
-    <button data-nivel="medio" aria-pressed="false"><span class="punto medio"></span>Medio 4</button>
-    <button data-nivel="bajo" aria-pressed="false"><span class="punto bajo"></span>Bajo 4</button>
-  </div>
+        <button data-nivel="todas" aria-pressed="false">Todas 8</button>
+        <button data-nivel="alto" aria-pressed="true"><span class="punto alto"></span>Alto 1</button>
+        <button data-nivel="medio" aria-pressed="false"><span class="punto medio"></span>Medio 4</button>
+        <button data-nivel="bajo" aria-pressed="false"><span class="punto bajo"></span>Bajo 3</button>
+      </div>
 
   <div class="alertas">
-    <details class="alerta-t alto" data-nivel="alto">
-      <summary><span class="nivel">● Alto</span><span class="tit">El área dice «mil metros» y no tiene plano</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Se pagan $4.000.000 al mes por un espacio que el papel no define: no dice «metros cuadrados», no trae linderos ni dice por dónde se entra. Lo que vale es lo que queda firmado.</p>
-        <p><b>Qué pedir</b>«El área arrendada es de 100&nbsp;m², según el plano anexo firmado por las partes, con los espacios que incluye y su acceso.»</p>
-        <p class="cl">Cláusula 1</p>
-      </div>
-    </details>
-
-    <details class="alerta-t alto" data-nivel="alto">
-      <summary><span class="nivel">● Alto</span><span class="tit">Las obras no están autorizadas por escrito</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Hacer una mejora sin permiso escrito es causal para terminar el contrato. Las mejoras quedan para el inmueble, y al final pueden exigir que se retiren. El cárcamo, la trampa de lodos y el enchape son la inversión del lavadero.</p>
-        <p><b>Qué pedir</b>Un anexo firmado con el plano de las adecuaciones (cárcamo enchapado, enchape de paredes, trampa de lodos, puntos de agua y de luz, y aviso), y que diga qué se retira y qué se queda al entregar.</p>
-        <p class="cl">Cláusulas 9.1, 9.8 y 13.e</p>
-      </div>
-    </details>
-
-    <details class="alerta-t alto" data-nivel="alto">
-      <summary><span class="nivel">● Alto</span><span class="tit">Si niegan el uso de suelo, igual se paga el año</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Los permisos van «por cuenta y riesgo» de la arrendataria, y que los nieguen no termina el contrato. La arrendadora además dice que no sabe si la construcción está legalizada. Si la Alcaldía dice que no, quedan $48.000.000 de cánones por pagar, o $12.000.000 de multa para salir.</p>
-        <p><b>Qué pedir</b>Hacer la consulta de uso de suelo antes de firmar, y agregar: «Si la autoridad niega el uso del suelo o un permiso para operar el lavadero, la arrendataria puede terminar el contrato sin multa.»</p>
-        <p class="cl">Cláusulas 9.3 y 20</p>
-      </div>
-    </details>
-
-    <details class="alerta-t medio" data-nivel="medio" hidden>
-      <summary><span class="nivel">● Medio</span><span class="tit">El canon corre desde el día 1, sin gracia para la obra</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Las adecuaciones toman unas semanas y en ese tiempo no se lava ni una moto: es casi un canon completo, hasta $4.000.000, pagado sin facturar.</p>
-        <p><b>Qué pedir</b>«30 días de gracia sin canon desde la entrega del local, para las adecuaciones.» Si no lo acepta, medio canon el primer mes.</p>
-        <p class="cl">Cláusulas 3 y 6</p>
-      </div>
-    </details>
-
-    <details class="alerta-t medio" data-nivel="medio" hidden>
-      <summary><span class="nivel">● Medio</span><span class="tit">Multa de 3 cánones por cualquier falla, incluso un día de retraso</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Pagar el día 6 en vez del 5 puede costar $12.000.000, más intereses de mora y honorarios de abogado, cobrables sin aviso previo.</p>
-        <p><b>Qué pedir</b>«La multa solo aplica a un incumplimiento grave que no se corrija en 10 días después de un aviso escrito. El retraso en el pago solo genera intereses.»</p>
-        <p class="cl">Cláusulas 11, 9.6 y 12</p>
-      </div>
-    </details>
-
-    <details class="alerta-t medio" data-nivel="medio" hidden>
-      <summary><span class="nivel">● Medio</span><span class="tit">Solo 12 meses: pueden no renovar con el local ya adecuado</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>La arrendadora puede avisar hasta el 30 de agosto de 2027 que no renueva y recibir un local ya adecuado como lavadero. Con 12 meses no hay derecho legal a renovar (se necesitan 2 años) y la inversión no alcanza a recuperarse. Si la arrendataria sale antes, paga 3 cánones.</p>
-        <p><b>Qué pedir</b>Un plazo inicial de 3 años o, al menos, que si la arrendadora no renueva en ese tiempo reconozca lo invertido en adecuaciones.</p>
-        <p class="cl">Cláusulas 6, 7 y 11</p>
-      </div>
-    </details>
-
-    <details class="alerta-t medio" data-nivel="medio" hidden>
-      <summary><span class="nivel">● Medio</span><span class="tit">Agua, desagüe y luz: nada dice si son solo del local</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>El agua es uno de los gastos fuertes de un lavadero. Con contadores compartidos se paga el consumo de otros. Además, los daños de las redes eléctricas corren por cuenta de la arrendataria.</p>
-        <p><b>Qué pedir</b>Contadores de agua y luz independientes, desagüe conectado al alcantarillado (para la trampa de lodos) y que los daños de redes anteriores a la entrega los asuma la arrendadora.</p>
-        <p class="cl">Cláusulas 8 y 9.2</p>
-      </div>
-    </details>
-
-    <details class="alerta-t bajo" data-nivel="bajo" hidden>
-      <summary><span class="nivel">● Bajo</span><span class="tit">El incremento es IPC + 3 y no dice cuándo aplica</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Cada punto de más son $40.000 al mes, que se acumulan año tras año. Además, no dice si el reajuste es anual ni sobre qué IPC.</p>
-        <p><b>Qué pedir</b>«Reajuste una vez al año, al renovar, con el IPC del año anterior más 2 puntos.»</p>
-        <p class="cl">Cláusula 4</p>
-      </div>
-    </details>
-
-    <details class="alerta-t bajo" data-nivel="bajo" hidden>
-      <summary><span class="nivel">● Bajo</span><span class="tit">Los deudores solidarios responden por todo y sin fecha de salida</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Cada uno puede ser demandado solo por el total, en todas las prórrogas y sin aviso previo.</p>
-        <p><b>Qué pedir</b>Que respondan solo por el plazo inicial y una prórroga.</p>
-        <p class="cl">Cláusulas 10 y 12</p>
-      </div>
-    </details>
-
-    <details class="alerta-t bajo" data-nivel="bajo" hidden>
-      <summary><span class="nivel">● Bajo</span><span class="tit">Solo «spa de motos» y nada sobre el aviso en fachada</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Cambiar la destinación es causal para terminar: vender productos o accesorios podría discutirse. Y sin aviso afuera, el local no se ve.</p>
-        <p><b>Qué pedir</b>«Lavado y estética de motos, con venta de productos y accesorios», y aviso exterior autorizado por escrito.</p>
-        <p class="cl">Cláusulas 2 y 13.b</p>
-      </div>
-    </details>
-
-    <details class="alerta-t bajo" data-nivel="bajo" hidden>
-      <summary><span class="nivel">● Bajo</span><span class="tit">Se recibe «en buen estado» sin inventario ni fotos</span></summary>
-      <div class="det">
-        <p><b>Por qué cuesta plata</b>Al devolverlo hay que entregarlo «en el mismo estado», y se le puede cobrar a la arrendataria cualquier daño que ya existía. El contrato habla de un inventario que no viene adjunto.</p>
-        <p><b>Qué pedir</b>Un acta de entrega con fotos y video fechados, firmada por las dos partes y anexa al contrato.</p>
-        <p class="cl">Cláusula 15</p>
-      </div>
-    </details>
+      <details class="alerta-t alto" data-nivel="alto">
+        <summary><span class="nivel">● Alto</span><span class="tit">El área dice «mil metros» y son 100&nbsp;m²</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Se pagan $4.000.000 al mes por un espacio que el papel describe mal: dice «mil metros», sin «cuadrados». Lo que vale es lo que queda firmado.</p>
+          <p><b>Qué pedir o revisar</b>Corregir la cláusula 1: «El área arrendada es de cien metros cuadrados (100&nbsp;m²).»</p>
+          <p class="cl">Cláusula 1</p>
+        </div>
+      </details>
+      <details class="alerta-t medio" data-nivel="medio" hidden>
+        <summary><span class="nivel">● Medio</span><span class="tit">Multa de 3 cánones por cualquier falla, incluso un día de retraso</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Pagar el día 6 en vez del 5 puede costar $12.000.000, más intereses y honorarios de abogado.</p>
+          <p><b>Qué pedir o revisar</b>«La multa de tres cánones solo aplica a un incumplimiento grave. El retraso en el pago del canon solo genera intereses de mora.»</p>
+          <p class="cl">Cláusulas 11 y 9.6</p>
+        </div>
+      </details>
+      <details class="alerta-t medio" data-nivel="medio" hidden>
+        <summary><span class="nivel">● Medio</span><span class="tit">El canon corre desde el día 1, sin gracia para las adecuaciones</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Mientras se adecúa el local no se lava ni una moto: medio mes de canon son $2.000.000 sin facturar.</p>
+          <p><b>Qué pedir o revisar</b>15 días de gracia sin canon desde la entrega del local, para las adecuaciones.</p>
+          <p class="cl">Cláusulas 3 y 6</p>
+        </div>
+      </details>
+      <details class="alerta-t medio" data-nivel="medio" hidden>
+        <summary><span class="nivel">● Medio</span><span class="tit">Uso de suelo: va por cuenta y riesgo de la arrendataria</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>El contrato no permite salir si niegan el uso de suelo. No hace falta que vaya en el contrato ni que lo haga la arrendadora, pero hay que revisarlo.</p>
+          <p><b>Qué pedir o revisar</b>Revisar el uso de suelo del local por nuestra cuenta, antes de invertir en las adecuaciones.</p>
+          <p class="cl">Cláusulas 9.3 y 20</p>
+        </div>
+      </details>
+      <details class="alerta-t medio" data-nivel="medio" hidden>
+        <summary><span class="nivel">● Medio</span><span class="tit">Agua, luz y desagüe: no dice si son solo del local</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>El agua es uno de los gastos fuertes de un lavadero. Con contadores compartidos se paga el consumo de otros.</p>
+          <p><b>Qué pedir o revisar</b>Revisar que los contadores de agua y luz y el desagüe sean independientes, solo del local.</p>
+          <p class="cl">Cláusula 8</p>
+        </div>
+      </details>
+      <details class="alerta-t bajo" data-nivel="bajo" hidden>
+        <summary><span class="nivel">● Bajo</span><span class="tit">El incremento es IPC + 3 y no dice cuándo aplica</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Sin fecha, el aumento podría cobrarse en cualquier mes, incluso al poco tiempo de firmar.</p>
+          <p><b>Qué pedir o revisar</b>Que diga en qué mes aplica el incremento, por ejemplo al renovar, el 1 de diciembre de 2027.</p>
+          <p class="cl">Cláusula 4</p>
+        </div>
+      </details>
+      <details class="alerta-t bajo" data-nivel="bajo" hidden>
+        <summary><span class="nivel">● Bajo</span><span class="tit">No dice si se puede poner aviso en la fachada</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Sin aviso afuera, el lavadero no se ve desde la calle.</p>
+          <p><b>Qué pedir o revisar</b>Que el contrato autorice por escrito poner avisos en la fachada.</p>
+          <p class="cl">Cláusulas 2 y 9.1</p>
+        </div>
+      </details>
+      <details class="alerta-t bajo" data-nivel="bajo" hidden>
+        <summary><span class="nivel">● Bajo</span><span class="tit">Se recibe «en buen estado» sin acta ni fotos</span></summary>
+        <div class="det">
+          <p><b>Por qué importa</b>Al devolverlo hay que entregarlo «en el mismo estado», y se puede cobrar cualquier daño que ya existía.</p>
+          <p><b>Qué pedir o revisar</b>Un acta de entrega con fotos de cómo está el local, firmada por las dos partes y anexa al contrato.</p>
+          <p class="cl">Cláusula 15</p>
+        </div>
+      </details>
   </div>
 </section>
 
@@ -599,54 +565,40 @@ footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; }
 <section class="panel" id="preguntas" role="tabpanel" aria-labelledby="t-preguntas" hidden>
   <h2>Preguntas para la arrendadora</h2>
   <div class="progreso" aria-live="polite">
-    <span id="cuenta">0 de 9 respondidas</span>
+    <span id="cuenta">0 de 8 respondidas</span>
     <div class="barra" aria-hidden="true"><i id="barra"></i></div>
     <button class="reiniciar" id="reiniciar">Reiniciar</button>
   </div>
   <ol class="preguntas" id="lista-preguntas">
-    <li><label><input type="checkbox"><span>¿Nos comparte el certificado de tradición y libertad, o la matrícula inmobiliaria, para hacer la consulta de uso de suelo?</span></label></li>
-    <li><label><input type="checkbox"><span>¿En el local ya funcionó un negocio con uso de suelo aprobado? ¿La construcción tiene licencia?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Qué espacios entran en los 100&nbsp;m² y por dónde entran las motos?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Los contadores de agua y luz son solo del local? ¿Qué carga eléctrica tiene?</span></label></li>
-    <li><label><input type="checkbox"><span>¿El desagüe del local va al alcantarillado de la calle?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Hay cuota de administración o algún cobro aparte del canon?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Podemos poner aviso en la fachada?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Vive alguien en el mismo inmueble? ¿Qué horario de trabajo nos permite?</span></label></li>
-    <li><label><input type="checkbox"><span>¿Qué día nos entrega las llaves, y acepta 30 días de gracia para la obra?</span></label></li>
-  </ol>
+        <li><label><input type="checkbox"><span>¿Los contadores de agua y luz son solo del local?</span></label></li>
+        <li><label><input type="checkbox"><span>¿Qué carga eléctrica tiene el local? <small>(para revisar el local; no va en el contrato)</small></span></label></li>
+        <li><label><input type="checkbox"><span>¿El desagüe del local va al alcantarillado de la calle? <small>(para revisar el local; no va en el contrato)</small></span></label></li>
+        <li><label><input type="checkbox"><span>¿Hay cuota de administración o algún cobro aparte del canon? Si la hay, que quede escrita en el contrato.</span></label></li>
+        <li><label><input type="checkbox"><span>¿Podemos poner aviso en la fachada?</span></label></li>
+        <li><label><input type="checkbox"><span>¿Vive alguien en el mismo inmueble? ¿Hay problema con horarios de trabajo extendidos?</span></label></li>
+        <li><label><input type="checkbox"><span>¿Qué día nos entregan las llaves?</span></label></li>
+        <li><label><input type="checkbox"><span>¿Aceptan al menos 15 días de gracia para las adecuaciones?</span></label></li>
+      </ol>
 </section>
 
 <!-- ============================ MENSAJE ============================ -->
 <section class="panel" id="mensaje" role="tabpanel" aria-labelledby="t-mensaje" hidden>
   <h2>Mensaje para la arrendadora</h2>
-  <p class="intro">Listo para enviar de parte de la arrendataria. Puedes editarlo aquí antes de copiarlo.</p>
+  <p class="intro">Corto y sencillo, listo para enviar de parte de la arrendataria. Puedes editarlo aquí antes de copiarlo.</p>
   <label for="texto-mensaje" class="etiqueta">Texto del mensaje</label>
-  <textarea class="msg" id="texto-mensaje" spellcheck="true">Buenos días. Muchas gracias por enviarnos el contrato. Nos interesa el local y queremos firmar pronto. Antes de hacerlo, le pedimos ajustar unos puntos para que todo quede claro por escrito y nos sirva a las dos partes:
+  <textarea class="msg" id="texto-mensaje" spellcheck="true">Hola, ¿cómo está? Muchas gracias por enviarnos el contrato. Antes de firmar, quisiéramos pedirle unos ajustes y hacerle unas preguntas sencillas:
 
-1. Área: que diga 100 m² (hoy dice «mil metros») y que se anexe un plano firmado con los espacios que incluye y el acceso.
-2. Obras: anexar el plano de las adecuaciones con su autorización firmada (cárcamo enchapado, enchape de paredes, trampa de lodos, puntos de agua y de luz, y aviso en la fachada), y dejar escrito qué se retira y qué se queda cuando entreguemos el local.
-3. Permisos: vamos a hacer la consulta de uso de suelo antes de firmar. Si la Alcaldía o Bomberos niegan el permiso para el lavadero, pedimos poder terminar el contrato sin multa.
-4. Gracia: 30 días sin canon desde la entrega, mientras hacemos las adecuaciones.
-5. Multa: que los tres cánones apliquen solo a un incumplimiento grave que no se corrija en 10 días después de un aviso escrito. El retraso en un pago solo generaría intereses.
-6. Plazo: queremos quedarnos varios años. Proponemos un plazo inicial de 3 años, porque la inversión en las adecuaciones no se recupera en 12 meses.
-7. Incremento: una vez al año, al renovar, con el IPC del año anterior más 2 puntos.
-8. Servicios: contadores de agua y luz solo para el local, y que los daños de redes anteriores a la entrega queden a cargo de la propietaria.
-9. Deudores solidarios: que respondan por el plazo inicial y una prórroga.
-10. Destinación: «lavado y estética de motos, con venta de productos y accesorios».
-11. Entrega: un acta con fotos del estado del local, anexa al contrato.
+1. Área: por favor corregir el área a 100 m², porque hoy el contrato dice «mil metros».
+2. Multa: que la multa de tres cánones aplique solo a un incumplimiento grave, y no por pasarnos un día en el pago del arriendo. En ese caso, que solo se cobren intereses.
+3. Gracia: le pedimos 15 días de gracia desde la entrega del local, para hacer las adecuaciones.
 
-También le queremos preguntar:
-- ¿Nos comparte el certificado de tradición y libertad, o la matrícula inmobiliaria, para hacer la consulta de uso de suelo?
-- ¿En el local ya funcionó un negocio con uso de suelo aprobado? ¿La construcción tiene licencia?
-- ¿Qué espacios entran en los 100 m² y por dónde entran las motos?
-- ¿Los contadores de agua y luz son solo del local? ¿Qué carga eléctrica tiene?
-- ¿El desagüe va al alcantarillado de la calle?
-- ¿Hay cuota de administración o algún cobro aparte del canon?
-- ¿Podemos poner aviso en la fachada?
-- ¿Vive alguien en el mismo inmueble? ¿Qué horario de trabajo nos permite?
-- ¿Qué día nos entregaría las llaves?
+Y unas preguntas:
+- ¿Los contadores de agua y de luz y el desagüe son solo del local?
+- ¿Se puede poner aviso en la fachada?
+- ¿Alguien vive en el mismo inmueble? ¿Qué horario de trabajo se permite?
+- ¿Qué día nos entregarían las llaves?
 
-Si le parece bien, revisamos estos puntos y firmamos con los ajustes. Muchas gracias por su tiempo.</textarea>
+Muchas gracias, quedamos atentos.</textarea>
   <div class="acciones" style="margin-top: var(--e3)">
     <button class="boton" id="copiar">Copiar mensaje</button>
     <a class="boton" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Abrir en WhatsApp</a>
@@ -701,7 +653,7 @@ Si le parece bien, revisamos estos puntos y firmamos con los ajustes. Muchas gra
   });
 
   /* Preguntas: casillas que se recuerdan en este navegador */
-  var CLAVE = 'revision-contrato-eb7bed-preguntas';
+  var CLAVE = 'revision-contrato-eb7bed-preguntas-v2';
   var casillas = document.querySelectorAll('#lista-preguntas input');
   function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch (e) { return []; } }
   function guardar(v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) {} }
