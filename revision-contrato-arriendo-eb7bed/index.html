@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Revisión del contrato de arriendo · Mónaco</title>
+<style>
+/* Mónaco Claro: fondo blanco, Helvetica, azul #007AFF para pintar y #0066D6 para escribir */
+:root{
+  --bg:#FFFFFF; --tinta:#1D1D1F; --tinta2:#494950; --tinta3:#6E6E73;
+  --linea:#E5E5EA; --linea2:#D2D2D7; --suave:#F5F5F7;
+  --azul:#007AFF; --azul-texto:#0066D6; --azul-suave:#EEF5FF;
+  --bien:#137A33; --alerta:#9A6700; --grave:#B4501E; --critico:#C4271F;
+  --f:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.55 var(--f);overflow-wrap:break-word}
+.hoja{max-width:760px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+.sello{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-texto);margin:8px 0 0}
+h1{font-size:clamp(28px,6.5vw,40px);line-height:1.1;letter-spacing:-.035em;margin:6px 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:44px 0 12px}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 10px}
+a{color:var(--azul-texto)}
+.meta{color:var(--tinta3);font-size:14px;margin-top:6px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;font:600 15px var(--f);text-decoration:none;cursor:pointer;border:1.5px solid var(--azul-texto);background:#fff;color:var(--azul-texto)}
+.boton:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.veredicto{border:1.5px solid var(--critico);border-left-width:6px;border-radius:12px;padding:16px 18px;margin:22px 0 8px}
+.veredicto .et{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--critico);margin:0 0 6px}
+.veredicto p.grande{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.veredicto ol{margin:6px 0 0;padding-left:22px}
+.veredicto li{margin:4px 0}
+
+.escala{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--tinta2);font-size:14px;margin:14px 0 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1.5px solid currentColor;white-space:nowrap}
+.c-critico{color:var(--critico)} .c-grave{color:var(--grave)} .c-alerta{color:var(--alerta)} .c-bien{color:var(--bien)}
+
+.datos{border-top:1px solid var(--linea);margin:0}
+.datos div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.datos dt{font-weight:700}
+.datos dd{margin:0;color:var(--tinta2)}
+.datos dd small{display:block;color:var(--tinta3);font-size:13px;margin-top:2px}
+@media (max-width:560px){.datos div{grid-template-columns:minmax(0,1fr)}}
+
+.alerta{border:1px solid var(--linea);border-left:5px solid var(--c);border-radius:12px;padding:16px 18px;margin:14px 0;break-inside:avoid}
+.alerta.critico{--c:var(--critico)} .alerta.grave{--c:var(--grave)} .alerta.alerta-n{--c:var(--alerta)} .alerta.bien{--c:var(--bien)}
+.alerta .chip{color:var(--c);margin-bottom:8px}
+.alerta dl{margin:0}
+.alerta dt{font-weight:700;font-size:14px;color:var(--tinta);margin-top:8px}
+.alerta dd{margin:2px 0 0;color:var(--tinta2)}
+blockquote{margin:8px 0 0;padding:10px 14px;background:var(--azul-suave);border-radius:8px;color:var(--tinta);font-size:15px}
+blockquote + blockquote{margin-top:8px}
+ul.simple,ol.simple{margin:0;padding-left:22px}
+ul.simple li,ol.simple li{margin:6px 0}
+.pie{margin-top:48px;padding-top:16px;border-top:1px solid var(--linea);color:var(--tinta3);font-size:13px}
+@media print{
+  .acciones{display:none!important}
+  body{font-size:11pt}
+  .hoja{padding:0}
+  h2{margin-top:22pt}
+  .alerta,.veredicto{break-inside:avoid}
+  a{color:var(--tinta)}
+}
+</style>
+</head>
+<body>
+<main class="hoja">
+  <p class="sello">MONACO · Revisión de contrato</p>
+  <h1>Contrato de arriendo del terreno de 1.000&nbsp;m² en Medellín</h1>
+  <p class="meta">Revisión del 30 de noviembre de 2026 · contrato de arrendamiento comercial de 6 páginas, 20 cláusulas y una adicional · destinación «spa de motos».</p>
+  <div class="acciones"><button class="boton" type="button" onclick="window.print()">Imprimir o guardar en PDF</button></div>
+
+  <section class="veredicto" aria-label="Veredicto">
+    <p class="et">Veredicto · Crítico</p>
+    <p class="grande">Corregir antes de firmar. Tal como está, no conviene firmarlo el 1 de diciembre.</p>
+    <p>El canon ($4.000.000 COP por 1.000&nbsp;m²) y que no pidan depósito son buenos. El problema es que todo el riesgo de montar el lavadero queda en la arrendataria y en sus tres deudores solidarios. Si la Alcaldía niega el uso, igual hay que pagar. La obra no está autorizada por escrito y se queda en el inmueble. Y a los 12 meses la arrendadora puede no renovar avisando con 3 meses, sin reconocer nada.</p>
+    <p style="margin:10px 0 0"><strong>Lo mínimo para firmar:</strong></p>
+    <ol>
+      <li>La consulta de uso de suelo hecha <strong>antes</strong> de firmar, y una cláusula para salir sin multa si se niega el uso o un permiso.</li>
+      <li>Un anexo con la obra autorizada, que no haya que desmontar al salir.</li>
+      <li>Un plazo más largo, o que la arrendadora pague por la obra si no renueva.</li>
+      <li>Un plano con los linderos y el acceso del área de 1.000&nbsp;m².</li>
+    </ol>
+  </section>
+  <div class="escala" aria-label="Escala de gravedad">
+    <span><span class="chip c-critico">Crítico</span> no firmar sin corregir</span>
+    <span><span class="chip c-grave">Grave</span> negociar antes de firmar</span>
+    <span><span class="chip c-alerta">Alerta</span> pedir que se aclare</span>
+    <span><span class="chip c-bien">Bien</span> a favor de la arrendataria</span>
+  </div>
+
+  <h2>1. Datos clave</h2>
+  <dl class="datos">
+    <div><dt>Partes</dt><dd>Una arrendadora, una arrendataria y tres deudores solidarios, todos personas naturales. El contrato dice «los arrendatarios», en plural, pero solo aparece una.<small>Encabezado y firmas</small></dd></div>
+    <div><dt>Deudores solidarios</dt><dd>Tres. Responden por todo, también en las prórrogas y hasta la restitución, por vía ejecutiva.<small>Cl. 10</small></dd></div>
+    <div><dt>Inmueble y área</dt><dd>«Un área de terreno de mil metros», sin decir «cuadrados», dentro de un inmueble de mayor extensión en Medellín. No trae linderos, plano, matrícula inmobiliaria ni acceso.<small>Cl. 1</small></dd></div>
+    <div><dt>Destinación</dt><dd>«Exclusivamente para las instalaciones SPA DE MOTOS». Cambiarla es causal de terminación.<small>Cl. 2 y 13.b</small></dd></div>
+    <div><dt>Canon</dt><dd>$4.000.000 COP al mes.<small>Cl. 3</small></dd></div>
+    <div><dt>Pago</dt><dd>Por anticipado, dentro de los 5 primeros días de cada mes. Se consigna en una cuenta de ahorros a nombre de la arrendadora y hay que enviarle el comprobante cada mes.<small>Cl. 3 y 5</small></dd></div>
+    <div><dt>Incrementos</dt><dd>IPC más 3 puntos «durante la vigencia del contrato». No dice desde cuándo, cada cuánto ni qué IPC.<small>Cl. 4</small></dd></div>
+    <div><dt>Depósito</dt><dd>No pide depósito. La garantía son los tres deudores solidarios. No menciona póliza.<small>Cl. 10</small></dd></div>
+    <div><dt>Plazo</dt><dd>12 meses: del 1 de diciembre de 2026 al 30 de noviembre de 2027.<small>Cl. 6 y encabezado</small></dd></div>
+    <div><dt>Prórroga</dt><dd>Automática por otros 12 meses si nadie avisa.<small>Cl. 7</small></dd></div>
+    <div><dt>Preaviso</dt><dd>3 meses antes del vencimiento, por correo certificado, para cualquiera de las dos partes. Para el primer vencimiento, a más tardar el 30 de agosto de 2027.<small>Cl. 7</small></dd></div>
+    <div><dt>Servicios públicos</dt><dd>Energía, acueducto, alcantarillado, aseo, alumbrado público «etcétera» corren por cuenta de la arrendataria. Las deudas de servicios anteriores al contrato las reembolsa la arrendadora. No dice si hay contadores propios.<small>Cl. 8 y parágrafo</small></dd></div>
+    <div><dt>Administración</dt><dd>No hay cláusula que fije una cuota, pero se nombra tres veces, y no pagarla es causal de terminación.<small>Cl. 8 parágrafo, 10 y 13.g</small></dd></div>
+    <div><dt>Impuestos</dt><dd>Los «derivados de la operación del negocio» los paga la arrendataria. No menciona el predial.<small>Cl. 9.4</small></dd></div>
+    <div><dt>Mejoras y obra</dt><dd>Ninguna sin permiso previo y escrito. Las que se autoricen quedan del inmueble, y la arrendadora puede exigir que se retiren al final. Hacerlas sin permiso es causal de terminación. El contrato no autoriza ninguna obra.<small>Cl. 9.1, 9.8 y 13.e</small></dd></div>
+    <div><dt>Reparaciones</dt><dd>Las locativas y los daños propios corren por cuenta de la arrendataria. Debe mantener «en perfecto estado» las redes de agua y energía. No dice quién paga las reparaciones mayores.<small>Cl. 9.1, 9.2, 16 y 18</small></dd></div>
+    <div><dt>Subarriendo</dt><dd>Es contradictorio: el 9.7 lo prohíbe sin permiso escrito y el parágrafo segundo permite subarrendar hasta la mitad.<small>Cl. 9.7 y parágrafo segundo</small></dd></div>
+    <div><dt>Cesión</dt><dd>La arrendataria no puede ceder, y vender el negocio es causal de terminación. La arrendadora sí puede ceder libremente.<small>Cl. 9.9, parágrafo primero y 14</small></dd></div>
+    <div><dt>Terminación anticipada</dt><dd>Si la arrendataria sale antes, paga 3 cánones. La arrendadora puede terminar por las causales de la cláusula 13.<small>Cl. 11 parágrafo y 13</small></dd></div>
+    <div><dt>Multa</dt><dd>3 cánones ($12.000.000 COP hoy) por incumplir cualquier cláusula, «aún el simple retardo» en una mensualidad.<small>Cl. 11</small></dd></div>
+    <div><dt>Intereses de mora</dt><dd>Diarios, a la tasa máxima, más los costos de cobranza y los honorarios de abogado.<small>Adicional y 9.6</small></dd></div>
+    <div><dt>Requerimientos</dt><dd>La arrendataria y los deudores renuncian a que se les requiera antes de quedar en mora.<small>Cl. 12</small></dd></div>
+    <div><dt>Restitución</dt><dd>Se devuelve en el mismo estado, «conforme al inventario», salvo el desgaste normal. El inventario no viene en el contrato.<small>Cl. 15</small></dd></div>
+    <div><dt>Abandono</dt><dd>Si el área queda abandonada un mes, la arrendadora puede entrar con dos testigos y disponer de las cosas.<small>Cl. 17</small></dd></div>
+    <div><dt>Permisos y uso del suelo</dt><dd>Todos corren por cuenta de la arrendataria, a su riesgo. La arrendadora dice que no sabe si la construcción está legalizada. Que nieguen un permiso no permite terminar el contrato.<small>Cl. 9.3 y 20</small></dd></div>
+    <div><dt>Seguros</dt><dd>No hay. La arrendadora no responde por robos, daños ni «eventualidades de cualquier naturaleza».<small>Cl. 18</small></dd></div>
+    <div><dt>Prima</dt><dd>No se pagó prima y no se podrá cobrar al final.<small>Cl. 19</small></dd></div>
+    <div><dt>Visitas</dt><dd>La arrendadora puede visitar el área; el contrato no dice con cuánto aviso.<small>Cl. 9.5</small></dd></div>
+    <div><dt>Firma</dt><dd>Firman las cinco personas el 1 de diciembre de 2026. No pide autenticación, huellas ni testigos.<small>Cierre</small></dd></div>
+  </dl>
+
+  <h2>2. Alertas, de mayor a menor gravedad</h2>
+
+  <article class="alerta critico">
+    <span class="chip">Crítico 1</span>
+    <h3>Si la Alcaldía niega el uso, igual hay que pagar el contrato completo (cl. 9.3 y 20)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>Los permisos y el concepto de ubicación corren por cuenta de la arrendataria, «por su cuenta y riesgo». Que los nieguen <strong>no</strong> termina el contrato. Además, la arrendadora advierte que no sabe si el inmueble tiene la legalización de construcción.</dd>
+      <dt>Riesgo</dt><dd>Si el uso de suelo o Bomberos dicen que no, la arrendataria queda atada a 12 cánones ($48.000.000 COP), o a salir pagando 3 cánones de multa ($12.000.000 COP), más la obra que ya haya hecho. Un lavadero vierte agua con lodos y hace ruido: es justo el tipo de negocio al que le niegan el uso. La regla de MONACO es consultar el uso de suelo <strong>antes</strong> de firmar.</dd>
+      <dt>Qué pedir</dt><dd>Hacer la consulta de uso de suelo antes de firmar (<a href="../uso-de-suelo/">guía de uso de suelo</a>) y agregar:
+        <blockquote>«Si la autoridad competente niega o revoca el uso del suelo, el concepto de ubicación, el concepto de Bomberos o cualquier permiso necesario para operar un lavadero de motos en el inmueble, por causas que no dependan de la arrendataria, esta podrá terminar el contrato sin pagar la cláusula penal ni indemnización, restituyendo el inmueble en los 30 días siguientes. Si la causa es la falta de legalización de la construcción, la arrendadora devolverá los cánones pagados.»</blockquote></dd>
+    </dl>
+  </article>
+
+  <article class="alerta critico">
+    <span class="chip">Crítico 2</span>
+    <h3>La obra no está autorizada y lo que se construya se queda (cl. 9.1, 9.8 y 13.e)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>No se puede hacer ninguna mejora sin permiso previo y escrito, y hacerla sin permiso es causal de terminación. Las mejoras autorizadas «harán parte integrante del inmueble», y la arrendadora puede exigir que se retiren al final. El contrato no autoriza ninguna obra.</dd>
+      <dt>Riesgo</dt><dd>Un lavadero necesita sí o sí cárcamo o canaletas, sobrepiso con pendiente, desarenador y trampa de lodos, red eléctrica para las hidrolavadoras y el compresor, y probablemente techo, porque el contrato habla de «área de terreno». Esa es la parte grande de la inversión.
+        <ul>
+          <li>Sin un papel firmado, la obra le da a la arrendadora una causal para terminar.</li>
+          <li>Con permiso, pero redactado así, la obra se le regala o hay que pagar para desmontarla.</li>
+        </ul></dd>
+      <dt>Qué pedir</dt><dd>Un anexo firmado con la lista de obras autorizadas:
+        <blockquote>«La arrendadora autoriza las obras del anexo 1 (cárcamo o canaletas, sobrepiso, desarenador y trampa de lodos, red hidráulica y eléctrica, cubierta, cerramiento y aviso). Al terminar el contrato no podrá exigir su retiro ni la restitución al estado anterior. Las máquinas, equipos, tanques, estructuras desmontables y el aviso son de la arrendataria y podrá llevárselos.»</blockquote></dd>
+    </dl>
+  </article>
+
+  <article class="alerta critico">
+    <span class="chip">Crítico 3</span>
+    <h3>A los 12 meses pueden no renovar y la inversión queda en el inmueble (cl. 6, 7, 9.8 y 11 parágrafo)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>El plazo es de 12 meses con prórroga automática, pero cualquiera de las dos partes puede terminar avisando 3 meses antes. Si sale la arrendataria antes de tiempo, paga 3 cánones. Si la arrendadora no renueva, no paga nada.</dd>
+      <dt>Riesgo</dt><dd>Con 12 meses no se alcanza el derecho de renovación del Código de Comercio (art. 518), que pide 2 años seguidos en el mismo local. La arrendadora puede avisar a más tardar el 30 de agosto de 2027 y recuperar un terreno ya adecuado como lavadero. Un lavadero no recupera la obra en 12 meses: se pierden la inversión, la clientela y la ubicación.</dd>
+      <dt>Qué pedir</dt><dd>Una de estas dos:
+        <blockquote>«El plazo inicial es de tres (3) años. La arrendadora no podrá terminarlo durante ese plazo sino por las causales de la cláusula 13.»</blockquote>
+        <blockquote>«Si la arrendadora da por terminado o no renueva el contrato antes de cumplirse tres (3) años desde el inicio, reconocerá a la arrendataria el valor no amortizado de las obras del anexo 1, a razón de 1/36 por cada mes que falte para los tres años.»</blockquote></dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 4</span>
+    <h3>No se sabe exactamente qué se arrienda ni por dónde se entra (cl. 1)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>«Un área de terreno de mil metros», sin «cuadrados», dentro de un inmueble mayor. No trae linderos, plano, matrícula, acceso, parqueo ni zonas comunes.</dd>
+      <dt>Riesgo</dt><dd>Sin linderos, la arrendadora puede reubicar o recortar el área, y no hay cómo probar que la obra quedó dentro de lo arrendado. Si para entrar con las motos hay que pasar por otra parte del inmueble y alguien cierra el paso o le pone horario, el negocio no funciona.</dd>
+      <dt>Qué pedir</dt><dd>
+        <blockquote>«El área arrendada es de 1.000&nbsp;m², delimitada en el plano del anexo 2 firmado por las partes. La arrendataria y sus clientes tendrán acceso vehicular y peatonal libre y permanente por [indicar], sin restricción de horario.»</blockquote>
+        Y agregar la matrícula inmobiliaria del predio.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 5</span>
+    <h3>Agua, desagües y electricidad: el contrato no dice nada y carga los daños a la arrendataria (cl. 8, 9.2 y 18)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>Los servicios corren por cuenta de la arrendataria, que debe mantener «en perfecto estado» las redes de agua y energía. La arrendadora no acepta reclamos por daños en las redes eléctricas. No dice si hay acometida de agua, desagüe a alcantarillado, contadores propios ni carga eléctrica.</dd>
+      <dt>Riesgo</dt><dd>
+        <ul>
+          <li>Un lavadero gasta mucha agua y paga acueducto <strong>y</strong> alcantarillado por ese consumo. Si el contador es el del inmueble mayor, se puede terminar pagando el consumo de otros.</li>
+          <li>Sin desagüe a aguas residuales no hay dónde conectar la trampa de lodos, y el permiso de vertimientos no sale.</li>
+          <li>Si la red eléctrica no aguanta las hidrolavadoras y el compresor, la acometida nueva corre por cuenta de la arrendataria.</li>
+        </ul></dd>
+      <dt>Qué pedir</dt><dd>Antes de firmar, ver en el sitio los contadores, los desagües y el tablero eléctrico. Y agregar:
+        <blockquote>«La arrendadora entrega el área con contadores de agua y energía independientes, conexión al alcantarillado de aguas residuales y una carga eléctrica disponible de [X] kVA, todo en funcionamiento según el acta de entrega. Autoriza la construcción del desarenador y la trampa de lodos y su conexión al alcantarillado. Los daños de las redes anteriores a la entrega o de la red del inmueble mayor son de cargo de la arrendadora.»</blockquote></dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 6</span>
+    <h3>El canon corre desde el día 1, sin periodo de gracia para la obra (cl. 3 y 6)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>El contrato empieza y se firma el 1 de diciembre de 2026. El primer canon se paga por anticipado dentro de los 5 primeros días.</dd>
+      <dt>Riesgo</dt><dd>La obra de un lavadero dura de 20 a 35 días. En ese tiempo se pagan entre $2.700.000 y $4.700.000 COP de canon sin facturar un peso. Diciembre, además, tiene festivos.</dd>
+      <dt>Qué pedir</dt><dd>
+        <blockquote>«Las partes acuerdan un periodo de gracia de 45 días desde la entrega del área para las obras del anexo 1, durante el cual no se causa canon. El primer canon se paga dentro de los cinco primeros días del periodo siguiente.»</blockquote>
+        Si no aceptan la gracia completa, pedir medio canon durante el primer mes.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 7</span>
+    <h3>Multa de 3 cánones por cualquier incumplimiento, incluso un día de retraso (cl. 11, 9.6 y adicional)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>Incumplir cualquier cláusula, «y aún el simple retardo» en una mensualidad, genera una pena de 3 cánones. Aparte se cobran intereses diarios a la tasa máxima, cobranza y abogado, sin requerimiento previo (cl. 12).</dd>
+      <dt>Riesgo</dt><dd>Pagar el día 6 en vez del día 5 puede costar $12.000.000 COP más intereses, cobrables por vía ejecutiva a la arrendataria o a cualquiera de los tres deudores, sin aviso previo.</dd>
+      <dt>Qué pedir</dt><dd>
+        <blockquote>«La cláusula penal solo se causa por incumplimiento grave que la arrendataria no corrija dentro de los diez (10) días hábiles siguientes a un aviso escrito. El retardo en el pago solo genera intereses de mora.»</blockquote>
+        Y que la pena no se sume a la indemnización por el mismo hecho.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 8</span>
+    <h3>Los deudores solidarios responden por todo y sin fecha de salida (cl. 10 y 12)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>Los tres responden «en forma solidaria e indivisible» por cánones, servicios, daños, administración, multas, cobranza y costas, durante el plazo y <strong>todas las prórrogas</strong>, hasta la restitución, por vía ejecutiva y sin requerimientos.</dd>
+      <dt>Riesgo</dt><dd>A cada uno lo pueden demandar solo por el total, también años después si el contrato se sigue prorrogando. Si el negocio cambia de manos, siguen obligados.</dd>
+      <dt>Qué pedir</dt><dd>
+        <blockquote>«La responsabilidad de los deudores solidarios se limita al plazo inicial y a una prórroga, con un tope de seis (6) cánones vigentes. Cualquiera de ellos podrá retirarse avisando por escrito con tres meses de antelación al vencimiento.»</blockquote>
+        Si la arrendadora acepta, que baste con un deudor en vez de tres.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta grave">
+    <span class="chip">Grave 9</span>
+    <h3>No está probado que la arrendadora sea la dueña ni que la construcción sea legal (cl. 14, 19 y 20)</h3>
+    <dl>
+      <dt>Qué dice</dt><dd>La cláusula 19 distingue entre la arrendadora y «el (los) propietario(s) del inmueble». La 20 dice que no sabe si el inmueble está legalizado. Y la 14 le permite ceder el contrato libremente.</dd>
+      <dt>Riesgo</dt><dd>Si la arrendadora no es la dueña o no tiene poder para arrendar, el contrato puede no servir frente al dueño real. Si el predio se vende, quien lo compre no siempre queda obligado a respetar el arriendo. El abogado debe revisar si conviene autenticarlo o elevarlo a escritura.</dd>
+      <dt>Qué pedir</dt><dd>Un certificado de tradición y libertad reciente y, si la arrendadora no aparece como dueña, el poder que la autoriza a arrendar. Y que el contrato diga:
+        <blockquote>«La arrendadora declara que es propietaria del inmueble [o: que está facultada por el propietario según el documento adjunto] y que no existe impedimento para arrendarlo con destino a lavadero de motos.»</blockquote></dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 10</span>
+    <h3>El incremento es alto y no dice cuándo aplica (cl. 4)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>«IPC más 3 puntos» sin decir cuándo ni qué IPC. Con un IPC de ejemplo del 5 %, el canon pasaría a $4.320.000 COP.</dd>
+      <dt>Qué pedir</dt><dd>«El canon se reajusta una vez al año, al iniciar cada prórroga, en un porcentaje igual al IPC certificado por el DANE para el año anterior.» Si no aceptan el IPC solo, que sea IPC más 1 punto y no más 3.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 11</span>
+    <h3>El subarriendo es contradictorio (cl. 9.7, parágrafo segundo y 13.a)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Una parte del contrato lo prohíbe, otra lo permite hasta la mitad y la 13.a lo pone como causal de terminación. Con 1.000&nbsp;m² sobra espacio para arrendar una parte y compensar el canon.</dd>
+      <dt>Qué pedir</dt><dd>«La arrendataria puede subarrendar hasta el 50 % del área a negocios relacionados con motos o de servicio al cliente, avisando por escrito a la arrendadora.»</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 12</span>
+    <h3>La destinación es muy estrecha (cl. 2 y 13.b)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Vender accesorios, tener cafetería o dar parqueo a los clientes podría leerse como cambio de destinación.</dd>
+      <dt>Qué pedir</dt><dd>«Destinación: lavado, detallado y estética de motos, y actividades complementarias como venta de productos y accesorios, sala de espera con cafetería y parqueo de clientes.»</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 13</span>
+    <h3>Si el local queda cerrado un mes, la arrendadora puede sacar las máquinas (cl. 17)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Las hidrolavadoras, el compresor y los tanques valen varios millones. Un cierre largo, por ejemplo mientras sale un permiso, podría leerse como «abandono».</dd>
+      <dt>Qué pedir</dt><dd>Que solo aplique después de un aviso escrito con 10 días para responder, y que los bienes se guarden con inventario y se entreguen a la arrendataria.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 14</span>
+    <h3>No hay seguros y la arrendadora no responde por nada (cl. 18)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Si se cae una pared o falla la red del inmueble y daña motos de clientes o equipos, según la cláusula la arrendadora no responde.</dd>
+      <dt>Qué pedir</dt><dd>Que se excluyan los daños por fallas de la estructura, de la cubierta o de las redes del inmueble. Por su lado, conviene sacar una póliza de responsabilidad civil y de equipos.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 15</span>
+    <h3>Se recibe «en buen estado» un inventario que no viene en el contrato (cl. 15)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Al final hay que devolver el área «en el mismo estado». Sin inventario ni fotos, cualquier daño previo se le puede cobrar a la arrendataria.</dd>
+      <dt>Qué pedir</dt><dd>Un acta de entrega con fotos y video fechados, firmada por las dos partes, como anexo.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 16</span>
+    <h3>Se cobra una administración que no está pactada (cl. 8 parágrafo, 10 y 13.g)</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>No se fija cuota, pero no pagarla es causal de terminación. En un inmueble mayor puede aparecer un cobro por zonas comunes, vigilancia o parqueo.</dd>
+      <dt>Qué pedir</dt><dd>«El canon incluye toda cuota de administración o de zonas comunes; la arrendataria no pagará valores adicionales por esos conceptos.»</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 17</span>
+    <h3>Ruido y horario: el contrato no dice nada</h3>
+    <dl>
+      <dt>Riesgo</dt><dd>Las hidrolavadoras y el compresor hacen ruido desde temprano y los fines de semana. Si hay vivienda al lado, las quejas pueden terminar en un cierre o en la causal de «peligro para la salubridad» (cl. 13.d).</dd>
+      <dt>Qué pedir</dt><dd>Que el contrato autorice el horario de operación, por ejemplo de lunes a domingo de 7:00 a 19:00, y confirmar quién más ocupa el inmueble.</dd>
+    </dl>
+  </article>
+
+  <article class="alerta alerta-n">
+    <span class="chip">Alerta 18</span>
+    <h3>Detalles de redacción para corregir</h3>
+    <ul class="simple">
+      <li>«Mil metros» sin «cuadrados» (cl. 1).</li>
+      <li>Dice «los arrendatarios», en plural, cuando firma una sola persona.</li>
+      <li>La cláusula 10 remite a la 12 para la entrega por abandono, pero el abandono está en la 17.</li>
+      <li>La cláusula 12 cita el art. 424 del antiguo Código de Procedimiento Civil, ya reemplazado por el Código General del Proceso. Que el abogado revise el efecto de esa renuncia.</li>
+      <li>Las visitas de la arrendadora (cl. 9.5) no tienen aviso previo: pedir 24 horas.</li>
+      <li>El reembolso de deudas viejas de servicios (cl. 8) no tiene plazo: pedir 10 días.</li>
+      <li>No pide autenticar las firmas: conviene hacerlo, junto con los anexos.</li>
+    </ul>
+  </article>
+
+  <article class="alerta bien">
+    <span class="chip">Bien</span>
+    <h3>Lo que juega a favor</h3>
+    <ul class="simple">
+      <li><strong>No piden depósito ni prima.</strong> No hay que entregar plata aparte del canon para firmar (cl. 19).</li>
+      <li><strong>El canon es razonable para el área:</strong> unos $4.000 COP por m² al mes.</li>
+      <li><strong>El área sobra</strong> para el lote mínimo de 400 m² del que se habla en Medellín (norma por confirmar).</li>
+      <li><strong>La prórroga es automática</strong> (cl. 7).</li>
+      <li><strong>Las deudas viejas de servicios las paga la arrendadora</strong> (cl. 8).</li>
+      <li><strong>La forma de pago es clara</strong> (cl. 5).</li>
+      <li><strong>La arrendataria solo paga los impuestos de su negocio</strong> (cl. 9.4). Conviene que diga que el predial corre por cuenta de la arrendadora.</li>
+    </ul>
+  </article>
+
+  <h2>3. Lo que falta en el contrato</h2>
+  <ul class="simple">
+    <li>El plano y los linderos del área, la matrícula inmobiliaria y la ubicación exacta dentro del inmueble mayor.</li>
+    <li>El acceso de vehículos y personas, su horario, el parqueo y las zonas comunes.</li>
+    <li>Un anexo con las obras autorizadas y qué pasa con ellas al final.</li>
+    <li>Un periodo de gracia para la obra.</li>
+    <li>La salida sin multa si niegan el uso de suelo, el concepto de Bomberos u otro permiso.</li>
+    <li>Una compensación por la obra si la arrendadora no renueva.</li>
+    <li>Contadores independientes de agua y energía, el desagüe a alcantarillado y la carga eléctrica disponible.</li>
+    <li>El permiso para la trampa de lodos, su conexión y el manejo de los lodos.</li>
+    <li>El horario de operación y el manejo del ruido.</li>
+    <li>El permiso para poner un aviso en la fachada.</li>
+    <li>El inventario y el acta de entrega.</li>
+    <li>Una declaración de que la arrendadora es la dueña o tiene poder para arrendar.</li>
+    <li>Quién paga el predial y las reparaciones mayores.</li>
+    <li>La fecha y la forma de entrega física del área.</li>
+    <li>Un tope y una fecha de salida para los deudores solidarios.</li>
+    <li>Los seguros.</li>
+    <li>Algún caso en que la arrendataria pueda terminar antes sin pagar multa.</li>
+  </ul>
+
+  <h2>4. Preguntas para la arrendadora antes de firmar</h2>
+  <ol class="simple">
+    <li>¿Es usted la propietaria del predio? ¿Nos da el certificado de tradición y libertad y la matrícula inmobiliaria?</li>
+    <li>¿Cuáles son exactamente los 1.000&nbsp;m²? ¿Nos firma un plano con linderos? ¿Qué más funciona en el inmueble y quién lo ocupa?</li>
+    <li>¿Por dónde entran las motos y los clientes? ¿Hay horario o restricción de acceso? ¿Hay parqueo?</li>
+    <li>¿El terreno tiene techo, piso, cerramiento y baño, o es un lote descubierto?</li>
+    <li>¿Hay contadores propios de agua y energía? ¿Qué carga eléctrica hay disponible?</li>
+    <li>¿Hay conexión al alcantarillado de aguas residuales para llevar la trampa de lodos?</li>
+    <li>¿Por qué no sabe si la construcción está legalizada? ¿Ha funcionado antes ahí un negocio con uso de suelo aprobado?</li>
+    <li>¿Autoriza por escrito el cárcamo, el sobrepiso, la trampa de lodos, la red eléctrica, el techo y el aviso, sin exigir que se desmonten al final?</li>
+    <li>¿Acepta un periodo de gracia mientras dura la obra?</li>
+    <li>¿Acepta un plazo inicial de 3 años, o una compensación por la obra si no renueva?</li>
+    <li>¿Hay cuota de administración o algún cobro aparte del canon?</li>
+    <li>¿El incremento de IPC más 3 puntos aplica cada año, en la renovación? ¿Acepta solo el IPC?</li>
+    <li>¿Acepta que la multa aplique solo a incumplimientos graves no corregidos, y no a un día de retraso?</li>
+    <li>¿Acepta limitar la responsabilidad de los deudores solidarios en plazo, en tope o en número?</li>
+    <li>¿Hay vecinos de vivienda? ¿Qué horario de operación permite?</li>
+    <li>¿Cuándo entrega físicamente el área y con qué acta de entrega?</li>
+  </ol>
+
+  <p class="pie">Esta es una revisión de MONACO y no reemplaza la de un abogado: es para llevarla a la negociación con el abogado de ustedes. Las cláusulas citadas son las del contrato de arrendamiento comercial que nos compartieron el 30 de noviembre de 2026.</p>
+</main>
+</body>
+</html>
