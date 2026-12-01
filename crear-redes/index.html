@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea tu Instagram y tu TikTok · Mónaco</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Paso a paso, desde tu celular, para crear el Instagram y el TikTok de tu lavadero de motos y darle acceso a MONACO sin pasar claves.">
+<style>
+/* ============================================================================
+   MÓNACO CLARO · design system único
+   Fondo blanco · Helvetica · azul Apple · títulos bold con tracking negativo.
+   Reemplaza la paleta negro + dorado en documentos, dashboards y herramientas.
+
+   Contrastes verificados sobre blanco (WCAG 2.1, AA = 4.5:1 texto / 3:1 gráficos):
+     tinta   #1D1D1F 16.83:1 · tinta-2 #494950 8.93:1 · tinta-3 #6E6E73 5.07:1
+     azul    #007AFF  4.02:1 (solo gráficos/UI) · azul-texto #0066D6 5.42:1
+     bien    #137A33  5.44:1 · alerta #9A6700 4.87:1 · grave #B4501E 5.11:1
+     crítico #C4271F  5.74:1 · sello  #0066D6 5.42:1
+   El dorado #C0A44D (2.43:1) salió del sistema por completo: ni el sello lo usa.
+
+   Uso: <link rel="stylesheet" href="../assets/monaco-claro.css">
+   Para PDF o archivos que viajan solos, pegar este bloque inline en el <style>.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* — Superficies — */
+  --fondo:      #FFFFFF;   /* página */
+  --fondo-2:    #F5F5F7;   /* bandas y zonas de descanso */
+  --sup:        #FFFFFF;   /* tarjetas */
+  --sup-2:      #FAFAFA;   /* encabezado de tabla, filas alternas, inputs */
+
+  /* — Tinta — */
+  --tinta:      #1D1D1F;   /* títulos y cuerpo */
+  --tinta-2:    #494950;   /* secundario, descripciones */
+  --tinta-3:    #6E6E73;   /* etiquetas, ejes, pies */
+  --tinta-4:    #86868B;   /* solo ≥18px o decorativo — no cumple AA en texto chico */
+
+  /* — Líneas — */
+  --linea:      #E5E5EA;   /* divisores internos */
+  --borde:      #D2D2D7;   /* bordes de tarjeta e input */
+
+  /* — Azul: el único acento funcional — */
+  --azul:       #007AFF;   /* barras, iconos, bordes, focus, fondos */
+  --azul-texto: #0066D6;   /* texto y enlaces azules (el #007AFF no alcanza en 16px) */
+  --azul-fondo: #EAF2FE;   /* realce suave */
+  --azul-linea: #C2DBF8;
+
+  /* — Estados: siempre acompañados de texto o icono, nunca color solo — */
+  --bien:         #137A33;  --bien-fondo:    #E9F6EC;
+  --alerta:       #9A6700;  --alerta-fondo:  #FFF6E5;
+  --grave:        #B4501E;  --grave-fondo:   #FDEFE8;
+  --critico:      #C4271F;  --critico-fondo: #FDECEA;
+
+  /* — Sello de marca — */
+  --sello:      #0066D6;
+
+  /* — Tipografía — */
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-num: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* — Espaciado (escala de 4) — */
+  --e1: 4px;  --e2: 8px;  --e3: 12px; --e4: 16px;
+  --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px;
+
+  /* — Forma — */
+  --radio:      14px;   /* tarjetas */
+  --radio-sm:   10px;   /* inputs, code */
+  --radio-full: 999px;  /* pastillas */
+  --sombra:     0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  --sombra-alta:0 2px 4px rgba(0,0,0,.05), 0 16px 40px rgba(0,0,0,.07);
+
+  /* — Medidas — */
+  --ancho:      1120px;  /* contenedor */
+  --lectura:    70ch;    /* ancho máximo de texto corrido */
+}
+
+/* ============================================================================
+   BASE
+   ============================================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 768px) { body { font-size: 17px; } }
+
+/* ============================================================================
+   TIPOGRAFÍA
+   Títulos: Helvetica Bold con tracking negativo (−1px al tamaño base de cada
+   nivel). Va en em para que en celular no se apiñe y en pantalla grande no se
+   abra: −0.035em sobre 28px = −1px exacto.
+   ============================================================================ */
+h1, .h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: var(--tinta);
+}
+h2, .h2 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--tinta);
+}
+h3, .h3 {
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+}
+p { max-width: var(--lectura); }
+p + p { margin-top: var(--e3); }
+
+.lead {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--tinta-2);
+  max-width: var(--lectura);
+  letter-spacing: -.005em;
+}
+
+/* Etiqueta en mayúsculas: tracking POSITIVO — las mayúsculas necesitan aire */
+.etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--tinta-3);
+}
+
+/* Cifras: bold, tracking negativo y ancho tabular para que las columnas cuadren */
+.cifra {
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+a { color: var(--azul-texto); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+b, strong { font-weight: 600; color: var(--tinta); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88em;
+  background: var(--fondo-2);
+  padding: 2px 6px;
+  border-radius: var(--radio-sm);
+}
+
+/* ============================================================================
+   LAYOUT
+   ============================================================================ */
+.wrap {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (min-width: 768px) { .wrap { padding: 0 32px; } }
+
+section { margin-bottom: var(--e7); scroll-margin-top: 20px; }
+@media (min-width: 768px) { section { margin-bottom: 72px; } }
+
+/* ============================================================================
+   COMPONENTES
+   ============================================================================ */
+
+/* — Encabezado de página: blanco, con filete azul. Nunca banda negra — */
+.encabezado {
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  padding: var(--e6) 0 var(--e5);
+  margin-bottom: var(--e6);
+}
+.encabezado .sello {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--sello);
+  margin-bottom: var(--e3);
+  display: block;
+}
+
+/* — Tarjeta — */
+.tarjeta {
+  background: var(--sup);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--e5);
+  box-shadow: var(--sombra);
+}
+
+/* — Dato destacado (KPI) — */
+.dato {
+  background: var(--sup);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--e4) var(--e5);
+  box-shadow: var(--sombra);
+}
+.dato .et  { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); }
+.dato .val { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: var(--e2) 0 var(--e1); line-height: 1.05; }
+.dato .nota{ font-size: 14px; color: var(--tinta-2); }
+.dato.acento { border-top: 3px solid var(--azul); }
+
+/* — Rejilla que respira en celular y en PC — */
+.rejilla { display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rejilla-2 { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+/* — Tabla: siempre dentro de un contenedor que scrollea solo — */
+.tabla-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--sup);
+  box-shadow: var(--sombra);
+}
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 640px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th {
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--tinta-3); background: var(--sup-2); white-space: nowrap;
+  position: sticky; top: 0; z-index: 1;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--sup-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tfoot td { font-weight: 700; background: var(--sup-2); border-top: 2px solid var(--azul); }
+
+/* — Pastillas de navegación — */
+.pastillas { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e6); }
+.pastillas a {
+  font-size: 14px; padding: 8px 15px; border-radius: var(--radio-full);
+  color: var(--tinta-2); background: var(--sup); border: 1px solid var(--borde);
+  text-decoration: none; transition: border-color .2s, color .2s;
+}
+.pastillas a:hover { color: var(--azul-texto); border-color: var(--azul); text-decoration: none; }
+
+/* — Nota / callout. El color va SIEMPRE con etiqueta de texto — */
+.nota {
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul);
+  background: var(--sup);
+  border-radius: var(--radio-sm);
+  padding: var(--e4) var(--e5);
+  margin: var(--e5) 0;
+  font-size: 15px;
+}
+.nota > b:first-child { display: block; margin-bottom: var(--e2); font-size: 16px; }
+.nota.bien    { border-left-color: var(--bien);    background: var(--bien-fondo); }
+.nota.alerta  { border-left-color: var(--alerta);  background: var(--alerta-fondo); }
+.nota.grave   { border-left-color: var(--grave);   background: var(--grave-fondo); }
+.nota.critico { border-left-color: var(--critico); background: var(--critico-fondo); }
+
+/* — Estado: color + palabra, nunca color solo (daltonismo e impresión b/n) — */
+.estado { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.estado.bien    { color: var(--bien); }
+.estado.alerta  { color: var(--alerta); }
+.estado.grave   { color: var(--grave); }
+.estado.critico { color: var(--critico); }
+
+/* — Formularios — */
+label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3); margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; font-size: 16px; /* 16px evita el zoom de iOS */
+  font-family: inherit; color: var(--tinta);
+  border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+
+button { font-family: inherit; cursor: pointer; }
+.boton {
+  background: var(--azul); color: #fff; border: none;
+  padding: 12px 22px; border-radius: var(--radio-full);
+  font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+}
+.boton:hover { background: var(--azul-texto); }
+.boton-linea { background: transparent; color: var(--azul-texto); border: 1px solid var(--borde); }
+.boton-linea:hover { border-color: var(--azul); }
+
+/* — Pie — */
+footer {
+  border-top: 1px solid var(--linea);
+  padding-top: var(--e5);
+  margin-top: var(--e7);
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+/* ============================================================================
+   IMPRESIÓN / PDF
+   ============================================================================ */
+@media print {
+  .pastillas, .no-imprimir { display: none; }
+  body { background: #fff; font-size: 11pt; }
+  .tarjeta, .nota, .tabla-scroll { box-shadow: none; break-inside: avoid; }
+  section { break-inside: auto; margin-bottom: 24pt; }
+  h1, h2, h3 { break-after: avoid; }
+  a { color: var(--tinta); }
+}
+
+/* ============================================================================
+   ACCESIBILIDAD
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================================================
+   PÁGINA · crear Instagram y TikTok (móvil primero, una pantalla por pestaña)
+   ============================================================================ */
+html, body { overflow-x: hidden; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+.wrap { max-width: 720px; padding: 0 16px; }
+@media (min-width: 768px) { .wrap { padding: 0 32px; } }
+
+.cabeza { padding: var(--e4) 0 var(--e3); }
+.cabeza .sello { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--sello); display: block; margin-bottom: var(--e2); }
+.cabeza .sello a { color: inherit; }
+.cabeza h1 { font-size: clamp(26px, 6vw, 38px); }
+.cabeza .sub { font-size: 15px; color: var(--tinta-2); margin-top: var(--e1); }
+
+/* — Avance general — */
+.avance { display: flex; align-items: center; gap: var(--e3); margin-top: var(--e3); font-size: 14px; color: var(--tinta-2); }
+.avance b { font-variant-numeric: tabular-nums; }
+.barra { height: 8px; background: #C7C7CC; border-radius: 4px; overflow: hidden; flex: 1; }
+.barra i { display: block; height: 100%; width: 0; background: var(--azul-texto); transition: width .25s; }
+
+/* — Pestañas: pegadas arriba, 48 px de alto — */
+.pestanas {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: var(--e3) -16px 0; padding: 0 4px;
+}
+@media (min-width: 768px) { .pestanas { margin: var(--e3) -32px 0; padding: 0 24px; } }
+.pestanas button {
+  min-height: 52px; background: none; border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 13px; font-weight: 600; letter-spacing: -.01em; color: var(--tinta-3);
+  padding: 4px 1px 2px; line-height: 1.15; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+@media (min-width: 420px) { .pestanas button { font-size: 14px; } }
+.pestanas button .n { font-size: 11px; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.pestanas button[aria-selected="true"] { color: var(--azul-texto); border-bottom-color: var(--azul); }
+.pestanas button[aria-selected="true"] .n { color: var(--azul-texto); }
+.pestanas button.completa .n { color: var(--bien); }
+
+.panel { padding: var(--e5) 0 var(--e6); }
+.panel[hidden] { display: none; }
+.panel h2 { font-size: clamp(22px, 5vw, 28px); margin-bottom: var(--e2); }
+.panel h3 { margin: var(--e5) 0 var(--e1); }
+.panel .intro { color: var(--tinta-2); font-size: 15px; margin-bottom: var(--e3); }
+.subt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); margin: var(--e5) 0 var(--e1); }
+
+/* — Caja principal — */
+.caja { border: 1px solid var(--borde); border-left: 4px solid var(--azul); background: var(--azul-fondo); border-radius: var(--radio-sm); padding: var(--e3) var(--e4); margin: var(--e3) 0; }
+.caja .et { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--azul-texto); }
+.caja p { font-size: 16px; font-weight: 600; letter-spacing: -.012em; line-height: 1.4; margin-top: 2px; }
+.caja p.chico { font-size: 15px; font-weight: 400; letter-spacing: .005em; line-height: 1.5; }
+.caja.critico { border-left-color: var(--critico); background: var(--critico-fondo); }
+.caja.critico .et { color: var(--critico); }
+.caja.alerta { border-left-color: var(--alerta); background: var(--alerta-fondo); }
+.caja.alerta .et { color: var(--alerta); }
+.caja.bien { border-left-color: var(--bien); background: var(--bien-fondo); }
+.caja.bien .et { color: var(--bien); }
+
+/* — Paso a paso con casillas — */
+.pasos { list-style: none; }
+.pasos li { border-bottom: 1px solid var(--linea); }
+.pasos li:last-child { border-bottom: none; }
+.pasos label {
+  display: flex; gap: var(--e3); align-items: flex-start; min-height: 48px; padding: 11px 0; cursor: pointer;
+  font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: .005em; color: var(--tinta); line-height: 1.45; margin: 0;
+}
+.pasos input[type=checkbox] { width: 24px; height: 24px; flex: none; margin-top: 0; accent-color: var(--azul-texto); padding: 0; }
+.pasos input:checked + span, .pasos input:checked + span b { color: var(--tinta-3); }
+.pasos input:checked + span .q { color: var(--tinta-3); }
+.pasos small { display: block; font-size: 13px; color: var(--tinta-2); margin-top: 3px; line-height: 1.45; }
+.q { display: inline; background: var(--fondo-2); border: 1px solid var(--linea); border-radius: 6px; padding: 0 5px; font-weight: 600; color: var(--tinta); white-space: nowrap; }
+.q-largo { white-space: normal; }
+
+/* — Formulario de nombre y biografía — */
+.campos { display: grid; gap: var(--e3); grid-template-columns: 1fr 1fr; margin-top: var(--e3); }
+.campos .ancho { grid-column: 1 / -1; }
+.campos > div { min-width: 0; }
+.campos label { margin-bottom: 4px; }
+.campos .ayuda { font-size: 13px; color: var(--tinta-2); margin-top: 4px; line-height: 1.4; }
+.marcar { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: .005em; color: var(--tinta); cursor: pointer; margin: 0; }
+.marcar input { width: 22px; height: 22px; flex: none; accent-color: var(--azul-texto); padding: 0; }
+
+.bio { border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup-2); margin-top: var(--e3); overflow: hidden; }
+.bio-cab { display: flex; justify-content: space-between; align-items: center; gap: var(--e2); padding: 8px 12px; border-bottom: 1px solid var(--linea); background: var(--sup); }
+.bio-cab b { font-size: 14px; }
+.bio-cab .cuenta { font-size: 13px; color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bio-cab .cuenta.pasa { color: var(--critico); font-weight: 600; }
+.bio pre { margin: 0; padding: 12px; font-family: var(--font); font-size: 15px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; color: var(--tinta); }
+.bio .acciones { margin: 0; padding: 0 12px 12px; }
+
+/* — Botones — */
+.acciones { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); }
+.acciones .boton, .acciones a.boton, .acciones .boton-linea { min-height: 46px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 150px; text-decoration: none; text-align: center; line-height: 1.2; border-radius: var(--radio-full); font-size: 15px; font-weight: 600; }
+a.boton { color: #fff; }
+.boton { background: var(--azul-texto); } /* blanco sobre #0066D6 = 5,42:1 (sobre #007AFF solo 4,02:1) */
+.boton:hover { background: #0058B8; }
+a.boton:hover { text-decoration: none; }
+.boton-linea { background: var(--sup); color: var(--azul-texto); border: 1px solid var(--borde); }
+.boton-linea:hover { border-color: var(--azul); }
+.aviso-copia { font-size: 14px; color: var(--bien); font-weight: 600; min-height: 22px; margin-top: var(--e1); }
+
+/* — Opciones (radio) — */
+.opciones { display: grid; gap: 8px; margin-top: var(--e2); }
+.opciones label { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; padding: 11px 12px; border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: .005em; color: var(--tinta); line-height: 1.4; cursor: pointer; margin: 0; }
+.opciones input { width: 20px; height: 20px; flex: none; accent-color: var(--azul-texto); padding: 0; margin-top: 1px; }
+.opciones label:has(input:checked) { border-color: var(--azul); background: var(--azul-fondo); }
+
+/* — Plegables — */
+details.pleg { border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--sup); margin-top: var(--e2); }
+details.pleg summary { list-style: none; cursor: pointer; min-height: 52px; padding: 12px 40px 12px 14px; position: relative; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; display: flex; align-items: center; }
+details.pleg summary::-webkit-details-marker { display: none; }
+details.pleg summary::after { content: ""; position: absolute; right: 16px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+details.pleg[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details.pleg .det { padding: 0 14px 14px; font-size: 15px; line-height: 1.55; }
+details.pleg .det p + p, details.pleg .det ul, details.pleg .det ol { margin-top: var(--e2); }
+details.pleg .det ul, details.pleg .det ol { padding-left: 20px; }
+details.pleg .det li { margin: 4px 0; }
+
+/* — Errores que no se cometen — */
+.errores { list-style: none; margin-top: var(--e2); }
+.errores li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--linea); font-size: 15px; line-height: 1.45; }
+.errores li:last-child { border-bottom: none; }
+.errores .no { color: var(--critico); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding-top: 2px; }
+.errores small { display: block; color: var(--tinta-2); font-size: 13px; margin-top: 2px; }
+
+/* — Resumen del final — */
+.resumen { list-style: none; margin-top: var(--e2); border: 1px solid var(--borde); border-radius: var(--radio-sm); overflow: hidden; }
+.resumen li { display: flex; justify-content: space-between; gap: var(--e3); align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--linea); font-size: 15px; }
+.resumen li:last-child { border-bottom: none; }
+.resumen .estado { font-size: 13px; }
+.resumen .estado.pend { color: var(--tinta-2); }
+
+textarea.mensaje { min-height: 170px; font-size: 15px; line-height: 1.5; resize: vertical; margin-top: var(--e2); }
+
+/* — Cierre que pinta ruta.js (Lo hice ✔ / Siguiente paso) — */
+.cierre { display: grid; gap: 10px; margin-top: var(--e5); }
+.cierre .boton { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--radio-full); font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 16px; }
+.boton-hice[aria-pressed="false"] { background: var(--sup); color: var(--bien); border: 2px solid var(--bien); }
+.boton-hice[aria-pressed="true"] { background: var(--bien); color: #fff; border: 2px solid var(--bien); }
+.hice-nota { text-align: center; font-size: 14px; color: var(--tinta-2); margin: -2px auto 0; }
+.boton-siguiente { flex-direction: column; gap: 0; color: #fff; }
+.boton-siguiente small { display: block; font-size: 13px; font-weight: 400; }
+
+.fuente { font-size: 13px; color: var(--tinta-2); margin-top: var(--e4); line-height: 1.55; }
+footer { margin-top: 0; padding: var(--e4) 0 var(--e6); font-size: 13px; color: var(--tinta-2); }
+footer p { max-width: none; }
+@media print { .pestanas, .acciones, .avance { display: none; } .panel[hidden] { display: block; } }
+</style>
+<script src="../assets/ruta.js" defer></script>
+</head>
+<body data-tarea="crear-redes">
+<div class="wrap">
+
+<header class="cabeza">
+  <span class="sello"><a href="../">Mónaco · Moto Detailing</a></span>
+  <h1>Crea tu Instagram y tu TikTok</h1>
+  <p class="sub">Paso a paso, desde tu celular. Marca cada paso cuando lo hagas: tu avance queda guardado en este celular.</p>
+  <div class="avance" aria-live="polite">
+    <div class="barra" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barra"></i></div>
+    <span><b id="avance-num">0 de 0</b> pasos</span>
+  </div>
+</header>
+
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+  <button role="tab" id="t-antes" aria-controls="antes" aria-selected="true">Antes<span class="n" data-cuenta="antes"></span></button>
+  <button role="tab" id="t-instagram" aria-controls="instagram" aria-selected="false" tabindex="-1">Instagram<span class="n" data-cuenta="instagram"></span></button>
+  <button role="tab" id="t-tiktok" aria-controls="tiktok" aria-selected="false" tabindex="-1">TikTok<span class="n" data-cuenta="tiktok"></span></button>
+  <button role="tab" id="t-acceso" aria-controls="acceso" aria-selected="false" tabindex="-1">Acceso<span class="n" data-cuenta="acceso"></span></button>
+  <button role="tab" id="t-listo" aria-controls="listo" aria-selected="false" tabindex="-1">Listo<span class="n" data-cuenta="listo"></span></button>
+</nav>
+
+<!-- ======================= 1. ANTES DE EMPEZAR ======================= -->
+<section class="panel" id="antes" role="tabpanel" aria-labelledby="t-antes" tabindex="-1">
+  <h2>Antes de empezar</h2>
+
+  <div class="caja">
+    <span class="et">Lo primero</span>
+    <p>Las cuentas las creas tú, desde tu celular y en la ciudad del lavadero. Así las redes le muestran tus videos a la gente de tu zona.</p>
+  </div>
+
+  <p class="subt">Ten esto a la mano</p>
+  <ul class="pasos" data-grupo="antes">
+    <li><label><input type="checkbox" data-id="a-celular"><span><b>El celular desde el que vas a manejar el negocio</b>, cargado y con datos o wifi.</span></label></li>
+    <li><label><input type="checkbox" data-id="a-correo"><span><b>El correo del negocio</b> (Gmail), ya creado. Con ese correo se crean las dos cuentas.<small>No uses tu correo personal: si un día cambias de socio o de celular, el negocio no puede quedar amarrado a una persona. ¿Todavía no lo tienes? Avísale a tu asesor antes de seguir.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="a-whatsapp"><span><b>El número de WhatsApp Business del negocio</b> (la SIM nueva), para ponerlo en el perfil.<small>Si todavía no lo tienes, sigue igual y lo agregas después.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="a-logo"><span><b>El logo</b> en imagen cuadrada.<small>¿No hay logo todavía? Usa una foto del local y lo cambias después.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="a-datos"><span><b>La dirección exacta</b> del local (con barrio y ciudad) y <b>el horario</b>.</span></label></li>
+  </ul>
+
+  <h3>Tu nombre, tu usuario y tu biografía</h3>
+  <p class="intro">Déjalos listos aquí antes de abrir las apps, para no cambiar nada a la mitad. Van iguales en Instagram y en TikTok. Lo que escribas se queda solo en este celular.</p>
+
+  <div class="campos">
+    <div class="ancho">
+      <label for="f-nombre">Nombre del negocio</label>
+      <input id="f-nombre" type="text" autocomplete="off" placeholder="Ej.: Lavadero Ruedas Limpias" data-campo="nombre">
+      <p class="ayuda">El mismo del letrero y de la Cámara de Comercio.</p>
+    </div>
+    <div class="ancho">
+      <label for="f-usuario">Usuario (@)</label>
+      <input id="f-usuario" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ej.: ruedaslimpias" data-campo="usuario">
+      <p class="ayuda" id="usuario-ayuda">Corto, sin tildes ni ñ. Si ya está ocupado, agrégale la ciudad: <span class="q">nombre.ciudad</span>.</p>
+    </div>
+    <div>
+      <label for="f-barrio">Barrio</label>
+      <input id="f-barrio" type="text" autocomplete="off" placeholder="Ej.: Kennedy" data-campo="barrio">
+    </div>
+    <div>
+      <label for="f-ciudad">Ciudad</label>
+      <input id="f-ciudad" type="text" autocomplete="off" placeholder="Ej.: Bogotá" data-campo="ciudad">
+    </div>
+    <div class="ancho">
+      <label for="f-direccion">Dirección exacta</label>
+      <input id="f-direccion" type="text" autocomplete="off" placeholder="Ej.: Cra 00 # 00-00, local 1" data-campo="direccion">
+    </div>
+    <div class="ancho">
+      <label for="f-horario">Horario</label>
+      <input id="f-horario" type="text" autocomplete="off" placeholder="Ej.: Lun a sáb 8:00 a. m.–6:00 p. m." data-campo="horario">
+      <label class="marcar"><input type="checkbox" id="f-proxima" data-campo="proxima"> El local todavía está en obra («Próxima apertura»)</label>
+    </div>
+    <div class="ancho">
+      <label for="f-whatsapp">WhatsApp del negocio</label>
+      <input id="f-whatsapp" type="tel" autocomplete="off" inputmode="tel" placeholder="Ej.: 300 000 0000" data-campo="whatsapp">
+      <p class="ayuda">Va en la biografía de TikTok, que todavía no deja poner enlace.</p>
+    </div>
+  </div>
+
+  <div class="bio" aria-live="polite">
+    <div class="bio-cab"><b>Biografía para Instagram</b><span class="cuenta" id="cuenta-ig">0 de 150</span></div>
+    <pre id="bio-ig"></pre>
+    <div class="acciones"><button class="boton-linea" type="button" data-copiar="bio-ig">Copiar biografía</button></div>
+  </div>
+  <div class="bio" aria-live="polite">
+    <div class="bio-cab"><b>Biografía para TikTok</b><span class="cuenta" id="cuenta-tt"></span></div>
+    <pre id="bio-tt"></pre>
+    <div class="acciones"><button class="boton-linea" type="button" data-copiar="bio-tt">Copiar biografía</button></div>
+  </div>
+  <p class="aviso-copia" id="aviso-antes" role="status"></p>
+
+  <details class="pleg">
+    <summary>Por qué la biografía lleva la dirección exacta</summary>
+    <div class="det">
+      <p>Un cliente no encontró un local porque la biografía solo decía el barrio y la ciudad. Con la dirección exacta y el enlace «Ubicación», nadie se pierde.</p>
+      <p><b>El precio no va en la biografía.</b> El precio se da por WhatsApp, cuando el cliente pregunta.</p>
+    </div>
+  </details>
+
+  <ul class="pasos" data-grupo="antes" style="margin-top:var(--e3)">
+    <li><label><input type="checkbox" data-id="a-usuario-libre"><span><b>Revisé que mi usuario esté libre</b> en Instagram y en TikTok (búscalo en las dos apps antes de crear).</span></label></li>
+  </ul>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="instagram">Seguir con Instagram →</button>
+  </div>
+</section>
+
+<!-- ======================= 2. INSTAGRAM ======================= -->
+<section class="panel" id="instagram" role="tabpanel" aria-labelledby="t-instagram" tabindex="-1" hidden>
+  <h2>Instagram</h2>
+
+  <div class="caja alerta">
+    <span class="et">Ojo</span>
+    <p>No conviertas tu Instagram personal. Crea una cuenta nueva para el negocio, con el correo del negocio.</p>
+  </div>
+
+  <p class="subt">1 · Crear la cuenta</p>
+  <ul class="pasos" data-grupo="instagram">
+    <li><label><input type="checkbox" data-id="i-abrir"><span>Descarga <b>Instagram</b> (App Store o Google Play) y ábrelo.<small>¿Ya tienes tu Instagram personal en este celular? Ve a tu perfil, toca tu nombre de usuario arriba y busca la opción de agregar o crear una cuenta nueva. Así quedan las dos en el mismo celular, cada una por su lado.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-crear"><span>Toca <span class="q">Crear nueva cuenta</span> y escribe <b>el correo del negocio</b>. Toca <span class="q">Siguiente</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-codigo"><span>Escribe el código que te llegó al correo y toca <span class="q">Siguiente</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-clave"><span>Crea una contraseña y toca <span class="q">Siguiente</span>.<small>Guárdala donde guardas tus claves. No se la mandes a nadie, tampoco a MONACO.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-cumple"><span>Pon <b>tu</b> fecha de cumpleaños y toca <span class="q">Siguiente</span>.<small>Instagram pide la de la persona, aunque la cuenta sea de un negocio.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-nombre"><span>Nombre: <b>el del negocio</b>. Toca <span class="q">Siguiente</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-usuario"><span>Nombre de usuario: <b class="ver-usuario">el que definiste</b>. Toca <span class="q">Siguiente</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-acepto"><span>Lee las condiciones y toca <span class="q">Acepto</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-foto"><span>Foto del perfil: <b>el logo</b>. Toca <span class="q">Siguiente</span>.<small>Si te ofrece publicar la foto como tu primera publicación, puedes decir que no.</small></span></label></li>
+  </ul>
+
+  <p class="subt">2 · Pasarla a modo creador</p>
+  <div class="caja">
+    <span class="et">Creador, no Empresa</span>
+    <p class="chico">La cuenta de empresa restringe la música y baja el alcance. Por eso se escoge <b>Creador</b>.</p>
+  </div>
+  <ul class="pasos" data-grupo="instagram">
+    <li><label><input type="checkbox" data-id="i-menu"><span>Ve a tu perfil y toca <span class="q">Más</span> (las tres rayas, arriba a la derecha).</span></label></li>
+    <li><label><input type="checkbox" data-id="i-tipo"><span>En <b>Para profesionales</b>, toca <span class="q q-largo">Tipo de cuenta y herramientas</span> y luego <span class="q q-largo">Cambiar a cuenta profesional</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-categoria"><span>Escoge la categoría más cercana a lavado de motos o servicio de vehículos.<small>La categoría no decide si la cuenta es de creador o de empresa: eso se escoge en el paso siguiente.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-creador"><span>Elige <span class="q">Creador</span> (no Empresa) y toca <span class="q">Siguiente</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i-omitir"><span>Si te pide conectar una página de Facebook, toca <span class="q">Omitir</span> por ahora.<small>Si te pide datos de contacto, pon el correo y el WhatsApp del negocio.</small></span></label></li>
+  </ul>
+
+  <p class="subt">3 · Dejar el perfil listo</p>
+  <ul class="pasos" data-grupo="instagram">
+    <li><label><input type="checkbox" data-id="i-bio"><span>En tu perfil, toca <span class="q">Editar perfil</span> y pega la <b>biografía de Instagram</b> en <span class="q">Presentación</span>.<small>La copias en la pestaña «Antes».</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-enlace"><span>En <span class="q">Enlaces</span>, agrega el enlace de Google Maps de tu dirección y ponle de título <b>«Ubicación»</b>.<small>Para sacarlo: en Google Maps busca tu dirección, toca <b>Compartir</b> y copia el enlace. Cuando MONACO te entregue la página de reservas, cambias este enlace por el de reservas.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-contacto"><span>Si en <span class="q">Editar perfil</span> te aparece la opción de contacto o de WhatsApp, pon el número del negocio.<small>Si no te aparece, agrega el número al final de la presentación.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="i-publica"><span>Revisa que la cuenta sea <b>pública</b>, no privada.<small>Al pasarla a creador queda pública sola. Con la cuenta privada no te llegan los mensajes automáticos.</small></span></label></li>
+  </ul>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="tiktok">Seguir con TikTok →</button>
+  </div>
+</section>
+
+<!-- ======================= 3. TIKTOK ======================= -->
+<section class="panel" id="tiktok" role="tabpanel" aria-labelledby="t-tiktok" tabindex="-1" hidden>
+  <h2>TikTok</h2>
+
+  <div class="caja alerta">
+    <span class="et">Ojo</span>
+    <p>TikTok va como cuenta personal, no de empresa. Con la de empresa solo puedes usar la música comercial y pierdes los sonidos que están pegando.</p>
+  </div>
+
+  <p class="subt">1 · Crear la cuenta</p>
+  <ul class="pasos" data-grupo="tiktok">
+    <li><label><input type="checkbox" data-id="t-abrir"><span>Descarga <b>TikTok</b> (App Store o Google Play) y ábrelo.<small>¿Ya tienes tu TikTok personal en este celular? Toca <span class="q">Perfil</span> abajo, toca tu apodo arriba y luego <span class="q">Añadir cuenta</span>.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="t-registro"><span>Toca <span class="q">Registrarse</span> y escoge registrarte con <b>teléfono o correo electrónico</b>. Elige <b>correo</b> y escribe <b>el correo del negocio</b>.<small>Cada correo y cada número sirven para una sola cuenta de TikTok. Si el del negocio ya tiene una, avísale a tu asesor.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="t-cumple"><span>Pon <b>tu</b> fecha de nacimiento.<small>No se muestra en el perfil.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="t-clave"><span>Escribe el código que te llegó al correo y crea la contraseña.<small>Guárdala donde guardas tus claves. No se la mandes a nadie.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="t-usuario"><span>Nombre de usuario: <b class="ver-usuario">el mismo de Instagram</b>.</span></label></li>
+  </ul>
+
+  <p class="subt">2 · Dejar el perfil listo</p>
+  <ul class="pasos" data-grupo="tiktok">
+    <li><label><input type="checkbox" data-id="t-editar"><span>Toca <span class="q">Perfil</span> y luego <span class="q">Editar perfil</span>: foto (<b>el logo</b>) y nombre (<b>el del negocio</b>).</span></label></li>
+    <li><label><input type="checkbox" data-id="t-bio"><span>Pega la <b>biografía de TikTok</b>, la que lleva el WhatsApp.<small>TikTok solo deja poner un enlace en el perfil cuando tienes 1.000 seguidores. Mientras tanto, el WhatsApp va escrito en la biografía.</small></span></label></li>
+    <li><label><input type="checkbox" data-id="t-personal"><span>Déjala como cuenta personal. Si TikTok te ofrece pasarla a cuenta de empresa, <b>di que no</b>.</span></label></li>
+  </ul>
+
+  <div class="caja">
+    <span class="et">Cuando publiques</span>
+    <p class="chico">No subas a Instagram un video bajado de TikTok, porque lleva la marca de agua y Instagram le da menos alcance. Sube a cada red el video original.</p>
+  </div>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="acceso">Seguir: dar acceso a MONACO →</button>
+  </div>
+</section>
+
+<!-- ======================= 4. ACCESO PARA MONACO ======================= -->
+<section class="panel" id="acceso" role="tabpanel" aria-labelledby="t-acceso" tabindex="-1" hidden>
+  <h2>Dar acceso a MONACO</h2>
+
+  <div class="caja critico">
+    <span class="et">Regla de oro</span>
+    <p>Nunca mandes una contraseña por WhatsApp: ni al grupo, ni a tu asesor, ni a nadie. MONACO entra con su propia cuenta, porque tú lo invitas.</p>
+  </div>
+
+  <p class="subt">Instagram</p>
+  <ul class="pasos" data-grupo="acceso">
+    <li><label><input type="checkbox" data-id="x-pedir"><span><b>Pídele a tu asesor, por el grupo, la cuenta o el correo de MONACO</b> que tienes que invitar.</span></label></li>
+  </ul>
+
+  <details class="pleg" open>
+    <summary>Opción 1 · Acceso compartido (si te aparece)</summary>
+    <div class="det">
+      <ol>
+        <li>Ve a tu perfil y toca <span class="q">Menú</span> (arriba a la derecha).</li>
+        <li>Toca <span class="q">Acceso compartido</span>.</li>
+        <li>Toca <span class="q">Invitar a personas</span>.</li>
+        <li>Busca la cuenta de MONACO que te dio tu asesor.</li>
+        <li>Toca <span class="q">Enviar invitación</span>.</li>
+      </ol>
+      <p>MONACO tiene 7 días para aceptar. Tú decides qué puede ver y hacer, y en esa misma pantalla ves lo que hace en tu cuenta.</p>
+      <p>Instagram solo muestra esta opción en algunas cuentas. Si no te aparece, usa la opción 2.</p>
+    </div>
+  </details>
+
+  <details class="pleg">
+    <summary>Opción 2 · Meta Business Suite</summary>
+    <div class="det">
+      <ol>
+        <li>Descarga <b>Meta Business Suite</b> o entra a <span class="q">business.facebook.com</span>. Te pide entrar con Facebook: usa tu perfil personal, que no se ve en el negocio.</li>
+        <li>Conecta el Instagram del negocio: en <span class="q">Configuración</span>, entra a <span class="q">Cuentas de Instagram</span> e inicia sesión con la cuenta del negocio.</li>
+        <li>En <span class="q">Configuración</span>, toca <span class="q">Personas</span> y luego <span class="q">Invitar a personas</span>.</li>
+        <li>Escribe el correo de MONACO que te dio tu asesor y toca <span class="q">Siguiente</span>.</li>
+        <li>En el perfil de Instagram, escoge <b>acceso parcial</b> con <b>Contenido, Mensajes, Actividad comunitaria y Estadísticas</b>. <b>Nunca des control total.</b></li>
+        <li>Toca <span class="q">Invitar</span>. MONACO acepta desde su propia cuenta.</li>
+      </ol>
+      <p>Meta cambia estos menús seguido. Si algo no coincide o te pide crear una página de Facebook, no adivines: avísale a tu asesor y lo hacen juntos en una llamada.</p>
+    </div>
+  </details>
+
+  <p class="subt">¿Por cuál opción invitaste a MONACO?</p>
+  <div class="opciones" role="radiogroup" aria-label="Cómo invitaste a MONACO en Instagram">
+    <label><input type="radio" name="via" value="compartido" data-campo="via"> Por Acceso compartido</label>
+    <label><input type="radio" name="via" value="suite" data-campo="via"> Por Meta Business Suite</label>
+    <label><input type="radio" name="via" value="ninguna" data-campo="via"> No pude: necesito ayuda de mi asesor</label>
+  </div>
+
+  <ul class="pasos" data-grupo="acceso" style="margin-top:var(--e3)">
+    <li><label><input type="checkbox" data-id="x-invite"><span><b>Ya invité a MONACO en Instagram</b>, con acceso parcial.</span></label></li>
+  </ul>
+
+  <p class="subt">TikTok</p>
+  <div class="caja">
+    <span class="et">No hay que dar acceso</span>
+    <p class="chico">En TikTok tú publicas desde tu celular, así que MONACO no necesita entrar. Solo mándale tu @ a tu asesor. Si algún día hiciera falta entrar, tu asesor te dice cómo, en una llamada, sin escribir la clave en ningún chat.</p>
+  </div>
+  <ul class="pasos" data-grupo="acceso">
+    <li><label><input type="checkbox" data-id="x-ninguna-clave"><span><b>No escribí ninguna contraseña en un chat.</b><small>Si alguna ya pasó por un chat, cámbiala hoy mismo y borra el mensaje.</small></span></label></li>
+  </ul>
+
+  <div class="acciones">
+    <button class="boton" type="button" data-ir="listo">Ver el resumen →</button>
+  </div>
+</section>
+
+<!-- ======================= 5. LISTO ======================= -->
+<section class="panel" id="listo" role="tabpanel" aria-labelledby="t-listo" tabindex="-1" hidden>
+  <h2>Listo</h2>
+  <p class="intro">Revisa que todo esté en verde y avísale a tu asesor de MONACO por el grupo de WhatsApp.</p>
+
+  <ul class="resumen" id="resumen"></ul>
+
+  <p class="subt">Errores que no se pueden cometer</p>
+  <ul class="errores">
+    <li><span class="no">No</span><span>Convertir tu cuenta personal o pasar las cuentas a «empresa».<small>Instagram va en modo creador y TikTok como cuenta personal: así no pierdes música ni alcance.</small></span></li>
+    <li><span class="no">No</span><span>Mandar contraseñas por WhatsApp o por cualquier chat.<small>MONACO entra por invitación. Si una clave ya pasó por un chat, cámbiala hoy.</small></span></li>
+    <li><span class="no">No</span><span>Pagar seguidores.<small>La cuenta tiene que crecer con gente real de tu zona, la que de verdad va a llevar la moto.</small></span></li>
+    <li><span class="no">No</span><span>Dejar que otra persona maneje y publique tus cuentas.<small>Cuando una agencia o MONACO publicaba desde las cuentas, el alcance bajó. Publicas tú, desde tu celular y tu zona.</small></span></li>
+    <li><span class="no">No</span><span>Poner el precio en la biografía o dejarla sin dirección.<small>Dirección exacta y enlace «Ubicación», sí. El precio va por WhatsApp.</small></span></li>
+  </ul>
+
+  <p class="subt">Tu mensaje para el grupo</p>
+  <p class="intro" style="margin-bottom:0">Se arma solo con lo que marcaste. Cópialo y pégalo en el grupo de WhatsApp con tu asesor de MONACO. No lleva ninguna clave.</p>
+  <label for="mensaje" class="subt" style="margin-top:var(--e3)">Mensaje</label>
+  <textarea id="mensaje" class="mensaje" readonly></textarea>
+  <div class="acciones">
+    <button class="boton" type="button" data-copiar="mensaje">Copiar mensaje</button>
+    <a class="boton-linea" id="abrir-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+  </div>
+  <p class="aviso-copia" id="aviso-listo" role="status"></p>
+
+  <div id="ruta-cierre"></div>
+
+  <div class="acciones">
+    <button class="boton-linea" type="button" id="borrar">Borrar mi avance de este celular</button>
+  </div>
+
+  <p class="fuente">Pasos revisados el 1 de diciembre de 2026 en las ayudas oficiales de Instagram, Meta y TikTok. Las apps cambian los nombres de sus botones: si uno no coincide, busca el que tenga un nombre parecido o avísale a tu asesor.</p>
+</section>
+
+<footer>
+  <p>MONACO · Moto Detailing · Guía de requisitos digitales: Instagram y TikTok.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LLAVE = "monaco-crear-redes-v1";
+  var estado = leer();
+
+  function leer() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LLAVE));
+      if (v && typeof v === "object") return { marcas: v.marcas || {}, campos: v.campos || {}, pestana: v.pestana || "antes" };
+    } catch (e) {}
+    return { marcas: {}, campos: {}, pestana: "antes" };
+  }
+  function guardar() { try { localStorage.setItem(LLAVE, JSON.stringify(estado)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------- Pestañas ---------- */
+  var tabs = $$('[role="tab"]');
+  var paneles = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  function abrir(id, enfocar) {
+    tabs.forEach(function (t, i) {
+      var activa = paneles[i].id === id;
+      t.setAttribute("aria-selected", activa ? "true" : "false");
+      t.tabIndex = activa ? 0 : -1;
+      paneles[i].hidden = !activa;
+      if (activa && enfocar) t.focus();
+    });
+    estado.pestana = id; guardar();
+    if (id === "listo") pintarListo();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { abrir(paneles[i].id); });
+    t.addEventListener("keydown", function (e) {
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") j = 0;
+      if (e.key === "End") j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); abrir(paneles[j].id, true); }
+    });
+  });
+  $$("[data-ir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      abrir(b.getAttribute("data-ir"));
+      var nav = $(".pestanas");
+      window.scrollTo({ top: nav.offsetTop, behavior: "smooth" });
+      var p = document.getElementById(b.getAttribute("data-ir"));
+      try { p.focus({ preventScroll: true }); } catch (e) {}
+    });
+  });
+
+  /* ---------- Casillas y avance ---------- */
+  var casillas = $$('input[type=checkbox][data-id]');
+  casillas.forEach(function (c) {
+    c.checked = !!estado.marcas[c.getAttribute("data-id")];
+    c.addEventListener("change", function () {
+      estado.marcas[c.getAttribute("data-id")] = c.checked;
+      guardar(); avance(); mensaje();
+    });
+  });
+  function grupo(g) { return $$('[data-grupo="' + g + '"] input[type=checkbox][data-id]'); }
+  function hechas(lista) { return lista.filter(function (c) { return c.checked; }).length; }
+  function avance() {
+    var total = casillas.length, ok = hechas(casillas);
+    var pct = total ? Math.round(ok * 100 / total) : 0;
+    $("#barra").style.width = pct + "%";
+    $(".barra").setAttribute("aria-valuenow", String(pct));
+    $("#avance-num").textContent = ok + " de " + total;
+    ["antes", "instagram", "tiktok", "acceso"].forEach(function (g) {
+      var l = grupo(g), n = hechas(l);
+      var span = $('[data-cuenta="' + g + '"]');
+      var completa = n === l.length && l.length > 0;
+      span.textContent = completa ? "✓ listo" : n + "/" + l.length;
+      span.parentNode.classList.toggle("completa", completa);
+    });
+    var sl = $('[data-cuenta="listo"]');
+    sl.textContent = ok === total ? "✓ " + pct + "%" : pct + "%";
+    sl.parentNode.classList.toggle("completa", ok === total);
+  }
+
+  /* ---------- Campos: usuario y biografías ---------- */
+  var campos = $$("[data-campo]");
+  campos.forEach(function (f) {
+    var k = f.getAttribute("data-campo");
+    if (f.type === "checkbox") f.checked = !!estado.campos[k];
+    else if (f.type === "radio") f.checked = estado.campos[k] === f.value;
+    else if (estado.campos[k]) f.value = estado.campos[k];
+    f.addEventListener(f.type === "checkbox" || f.type === "radio" ? "change" : "input", function () {
+      if (f.type === "checkbox") estado.campos[k] = f.checked;
+      else if (f.type === "radio") { if (f.checked) estado.campos[k] = f.value; }
+      else estado.campos[k] = f.value;
+      guardar(); bios(); mensaje();
+    });
+  });
+  function val(k) { var v = estado.campos[k]; return typeof v === "string" ? v.trim() : ""; }
+  function limpiarUsuario(u) {
+    return u.toLowerCase()
+      .replace(/^@+/, "")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/ñ/g, "n").replace(/\s+/g, "")
+      .replace(/[^a-z0-9._]/g, "");
+  }
+  function usuario() { return limpiarUsuario(val("usuario")); }
+  function largo(s) { return Array.from(s).length; }
+
+  function bios() {
+    var barrio = val("barrio") || "[barrio]", ciudad = val("ciudad") || "[ciudad]";
+    var dir = val("direccion") || "[dirección exacta]";
+    var hor = estado.campos.proxima ? "Próxima apertura" : (val("horario") || "[días y horario]");
+    var wa = val("whatsapp") || "[WhatsApp del negocio]";
+    var l1 = "🏍️ Lavado y detailing de motos en " + barrio + ", " + ciudad;
+    var ig = [l1, "📍 " + dir, "🕒 " + hor, "💬 Escríbenos y agenda tu lavado 👇"].join("\n");
+    var tt = [l1, "📍 " + dir, "🕒 " + hor, "💬 Agenda por WhatsApp: " + wa].join("\n");
+    $("#bio-ig").textContent = ig;
+    $("#bio-tt").textContent = tt;
+    var n = largo(ig), c = $("#cuenta-ig");
+    c.textContent = n + " de 150";
+    c.classList.toggle("pasa", n > 150);
+    if (n > 150) c.textContent += " · acórtala";
+    $("#cuenta-tt").textContent = largo(tt) + " caracteres";
+
+    var u = usuario(), cruda = val("usuario").replace(/^@+/, "");
+    var ayuda = $("#usuario-ayuda");
+    if (cruda && u !== cruda.toLowerCase()) {
+      ayuda.innerHTML = "";
+      ayuda.appendChild(document.createTextNode("Así queda sin tildes, ñ ni espacios: "));
+      var s = document.createElement("span"); s.className = "q"; s.textContent = "@" + u; ayuda.appendChild(s);
+    } else if (!cruda) {
+      ayuda.innerHTML = 'Corto, sin tildes ni ñ. Si ya está ocupado, agrégale la ciudad: <span class="q">nombre.ciudad</span>.';
+    } else {
+      ayuda.textContent = "Perfecto: @" + u + ". Revisa que esté libre en las dos apps.";
+    }
+    $$(".ver-usuario").forEach(function (b) { b.textContent = u ? "@" + u : (b.getAttribute("data-def") || b.textContent); });
+  }
+  $$(".ver-usuario").forEach(function (b) { b.setAttribute("data-def", b.textContent); });
+
+  /* ---------- Copiar ---------- */
+  function copiar(texto, aviso) {
+    function ok() { aviso.textContent = "✓ Copiado. Ahora pégalo donde va."; setTimeout(function () { aviso.textContent = ""; }, 3500); }
+    function respaldo() {
+      var t = document.createElement("textarea");
+      t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { aviso.textContent = "No se pudo copiar: mantén presionado el texto y cópialo a mano."; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(ok, respaldo);
+    else respaldo();
+  }
+  $$("[data-copiar]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("data-copiar"));
+      var texto = el.value !== undefined && el.tagName === "TEXTAREA" ? el.value : el.textContent;
+      var aviso = b.closest(".panel").querySelector(".aviso-copia");
+      copiar(texto, aviso);
+    });
+  });
+
+  /* ---------- Resumen y mensaje final ---------- */
+  var BLOQUES = [
+    { g: "antes", t: "Antes de empezar" },
+    { g: "instagram", t: "Instagram en modo creador" },
+    { g: "tiktok", t: "TikTok como cuenta personal" },
+    { g: "acceso", t: "Acceso para MONACO" }
+  ];
+  function pintarListo() {
+    var ul = $("#resumen"); ul.innerHTML = "";
+    BLOQUES.forEach(function (b) {
+      var l = grupo(b.g), n = hechas(l), listo = n === l.length;
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.textContent = b.t;
+      var e = document.createElement("span");
+      e.className = "estado " + (listo ? "bien" : "pend");
+      e.textContent = listo ? "✓ Listo" : "Faltan " + (l.length - n);
+      li.appendChild(a); li.appendChild(e); ul.appendChild(li);
+    });
+    mensaje();
+  }
+  function hecho(id) { return !!estado.marcas[id]; }
+  function mensaje() {
+    var u = usuario(), arroba = u ? "@" + u : "@____";
+    var ig = grupo("instagram"), tt = grupo("tiktok");
+    var igListo = hechas(ig) === ig.length, ttListo = hechas(tt) === tt.length;
+    var via = estado.campos.via;
+    var lineas = [];
+    var todo = igListo && ttListo && hecho("x-invite") && via !== "ninguna";
+    lineas.push((todo ? "LISTO ✅" : "Avance") + " · Redes del lavadero");
+    lineas.push("");
+    lineas.push((igListo ? "✅" : "⏳") + " Instagram: " + arroba + (igListo ? " (modo creador, pública)" : " (me faltan pasos)"));
+    lineas.push((ttListo ? "✅" : "⏳") + " TikTok: " + arroba + (ttListo ? " (cuenta personal)" : " (me faltan pasos)"));
+    if (via === "ninguna") lineas.push("🙋 No pude dar el acceso a MONACO en Instagram: necesito ayuda.");
+    else if (hecho("x-invite")) lineas.push("✅ Invité a MONACO en Instagram por " + (via === "suite" ? "Meta Business Suite" : via === "compartido" ? "Acceso compartido" : "invitación") + ". Por favor acepten.");
+    else lineas.push("⏳ Me falta invitar a MONACO en Instagram." + (hecho("x-pedir") ? "" : " ¿Me pasan la cuenta o el correo que debo invitar?"));
+    if (hecho("x-ninguna-clave")) lineas.push("🔒 No mandé ninguna contraseña por chat.");
+    var txt = lineas.join("\n");
+    var m = $("#mensaje"); if (m) m.value = txt;
+    var a = $("#abrir-wa"); if (a) a.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  }
+
+  /* ---------- Borrar avance ---------- */
+  $("#borrar").addEventListener("click", function () {
+    if (!window.confirm("¿Borrar todo lo que marcaste y escribiste en esta guía, solo en este celular?")) return;
+    try { localStorage.removeItem(LLAVE); } catch (e) {}
+    estado = { marcas: {}, campos: {}, pestana: "antes" };
+    casillas.forEach(function (c) { c.checked = false; });
+    campos.forEach(function (f) { if (f.type === "checkbox" || f.type === "radio") f.checked = false; else f.value = ""; });
+    bios(); avance(); abrir("antes");
+  });
+
+  /* ---------- Arranque ---------- */
+  bios(); avance(); mensaje();
+  var inicial = document.getElementById(estado.pestana) ? estado.pestana : "antes";
+  abrir(inicial);
+})();
+</script>
+</body>
+</html>
